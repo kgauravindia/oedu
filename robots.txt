@@ -2,5 +2,15 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 Disallow: /api/
+Disallow: /database/
 
+# Master & Sectioned XML Sitemaps for Search Engines
 Sitemap: https://oedu.in/sitemap.xml
+Sitemap: https://oedu.in/sitemap-main.xml
+Sitemap: https://oedu.in/sitemap-universities.xml
+Sitemap: https://oedu.in/sitemap-colleges-1.xml
+Sitemap: https://oedu.in/sitemap-colleges-2.xml
+Sitemap: https://oedu.in/sitemap-colleges-3.xml
+Sitemap: https://oedu.in/sitemap-institutes.xml
+Sitemap: https://oedu.in/sitemap-schools.xml
+Sitemap: https://oedu.in/sitemap-law-colleges.xml

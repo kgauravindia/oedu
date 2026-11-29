@@ -56,7 +56,7 @@ function generateSitemapXmlContent(string $section, string $siteUrl, PDO $pdo): 
             ['loc' => '/college.php', 'priority' => '0.9', 'freq' => 'daily'],
             ['loc' => '/law-college.php', 'priority' => '0.9', 'freq' => 'daily'],
             ['loc' => '/institute.php', 'priority' => '0.9', 'freq' => 'daily'],
-            ['loc' => '/school.php', 'priority' => '0.9', 'freq' => 'daily'],
+            ['loc' => '/school/', 'priority' => '0.9', 'freq' => 'daily'],
             ['loc' => '/search.php', 'priority' => '0.8', 'freq' => 'weekly'],
             ['loc' => '/syllabus.php', 'priority' => '0.8', 'freq' => 'weekly'],
             ['loc' => '/exam.php', 'priority' => '0.8', 'freq' => 'weekly'],

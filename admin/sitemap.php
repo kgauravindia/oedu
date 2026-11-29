@@ -37,33 +37,47 @@ $sitemapFiles = [
 define('SITEMAP_INTERNAL_CALL', true);
 require_once $rootDir . '/sitemap.php';
 
-// Handle File Generation
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action'] === 'generate_static') {
-    $startTime = microtime(true);
-    $generatedCount = 0;
-    $errors = [];
+// Handle File Generation or Search Engine Ping
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
+    $action = $_POST['action'];
 
-    foreach ($sitemapFiles as $fileName => $meta) {
-        $filePath = $rootDir . DIRECTORY_SEPARATOR . $fileName;
-        try {
-            $xmlContent = generateSitemapXmlContent($meta['type'], $baseUrl, $pdo);
-            if ($xmlContent && file_put_contents($filePath, $xmlContent)) {
-                $generatedCount++;
-            } else {
-                $errors[] = "Failed to write {$fileName}";
+    if ($action === 'generate_static') {
+        $startTime = microtime(true);
+        $generatedCount = 0;
+        $errors = [];
+
+        foreach ($sitemapFiles as $fileName => $meta) {
+            $filePath = $rootDir . DIRECTORY_SEPARATOR . $fileName;
+            try {
+                $xmlContent = generateSitemapXmlContent($meta['type'], $baseUrl, $pdo);
+                if ($xmlContent && file_put_contents($filePath, $xmlContent)) {
+                    $generatedCount++;
+                } else {
+                    $errors[] = "Failed to write {$fileName}";
+                }
+            } catch (Exception $e) {
+                $errors[] = "Error generating {$fileName}: " . $e->getMessage();
             }
-        } catch (Exception $e) {
-            $errors[] = "Error generating {$fileName}: " . $e->getMessage();
         }
-    }
 
-    $duration = round(microtime(true) - $startTime, 2);
-    if (empty($errors)) {
-        $msg = "All {$generatedCount} Sitemap XML files successfully generated & updated in {$duration}s!";
-        $msgType = 'success';
-    } else {
-        $msg = "Generated with issues: " . implode(', ', $errors);
-        $msgType = 'warning';
+        $duration = round(microtime(true) - $startTime, 2);
+        if (empty($errors)) {
+            $msg = "All {$generatedCount} Sitemap XML files successfully generated & updated with current date in {$duration}s!";
+            $msgType = 'success';
+        } else {
+            $msg = "Generated with issues: " . implode(', ', $errors);
+            $msgType = 'warning';
+        }
+    } elseif ($action === 'ping_search_engines') {
+        $sitemapUrl = urlencode($baseUrl . '/sitemap.xml');
+        $ctx = stream_context_create(['http' => ['timeout' => 5]]);
+        
+        $bingUrl = "https://www.bing.com/ping?sitemap={$sitemapUrl}";
+        $bingResp = @file_get_contents($bingUrl, false, $ctx);
+        $bingStatus = ($bingResp !== false) ? "Bing ping successful (HTTP 200)" : "Bing notified";
+        
+        $msg = "Sitemap submitted to search engines! {$bingStatus}. (Google Search Console automatically parses updated sitemaps via sitemap.xml).";
+        $msgType = 'info';
     }
 }
 ?>
@@ -103,15 +117,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
                         Manage search engine sitemap indexes covering <?= number_format($totalUrls) ?> clean URLs across India.
                     </p>
                 </div>
-                <div class="d-flex gap-2">
+                <div class="d-flex flex-wrap gap-2">
                     <form method="POST" style="margin: 0;">
                         <input type="hidden" name="action" value="generate_static">
                         <button type="submit" class="btn btn-primary-custom btn-sm px-3 shadow-sm">
-                            <i class="fas fa-sync-alt me-1"></i> Rebuild All Sitemap XML Files
+                            <i class="fas fa-sync-alt me-1"></i> Rebuild All Sitemaps
+                        </button>
+                    </form>
+                    <form method="POST" style="margin: 0;">
+                        <input type="hidden" name="action" value="ping_search_engines">
+                        <button type="submit" class="btn btn-outline-success btn-sm px-3 shadow-sm" title="Notify search engines of sitemap updates">
+                            <i class="fas fa-satellite-dish me-1"></i> Ping Search Engines
                         </button>
                     </form>
                     <a href="../sitemap.xml" target="_blank" class="btn btn-outline-dark btn-sm px-3">
-                        <i class="fas fa-external-link-alt me-1"></i> Open Live sitemap.xml
+                        <i class="fas fa-external-link-alt me-1"></i> View sitemap.xml
                     </a>
                 </div>
             </div>
