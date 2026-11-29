@@ -180,8 +180,8 @@ function runGitCommand(string $cmd, ?string $repoDir = null, ?string $token = nu
     $gitExe = getGitExecutable();
     $isWindows = (DIRECTORY_SEPARATOR === '\\' || PHP_OS_FAMILY === 'Windows');
     
-    // Normalize command with executable and safe.directory configuration
-    $safeCmd = preg_replace('/^git\b/', "{$gitExe} -c safe.directory=* ", trim($cmd));
+    // Normalize command with executable, safe.directory, and fileMode configuration
+    $safeCmd = preg_replace('/^git\b/', "{$gitExe} -c safe.directory=* -c core.fileMode=false ", trim($cmd));
     
     // If GitHub token is provided, inject it for authenticated GitHub remote operations
     if (!empty($token) && (str_contains($cmd, 'push') || str_contains($cmd, 'pull') || str_contains($cmd, 'fetch'))) {
@@ -243,10 +243,10 @@ function getGitSummary(?string $repoDir = null, ?string $token = null): array {
         ];
     }
 
-    // Active Branch
+    // Active Branch (fallback to 'main' if in detached HEAD state on host)
     $branchRes = runGitCommand('git rev-parse --abbrev-ref HEAD', $repoDir);
     $currentBranch = trim($branchRes['output'] ?: 'main');
-    if (str_contains($currentBranch, "\n") || str_contains($currentBranch, 'fatal:') || empty($currentBranch)) {
+    if (str_contains($currentBranch, "\n") || str_contains($currentBranch, 'fatal:') || empty($currentBranch) || $currentBranch === 'HEAD') {
         $currentBranch = 'main';
     }
     
