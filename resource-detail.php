@@ -61,9 +61,30 @@ if (!$resource) {
     die("Resource not found. <a href='learn.php'>Return to Library</a>");
 }
 
-// Parse Chapters
+// Parse Chapters from relational table first, fallback to JSON
 $chapters = [];
-if (!empty($resource['chapters_json'])) {
+if (!empty($resource['id']) && ($resource['resource_type'] ?? '') === 'ncert_book') {
+    $stmtCh = $pdo->prepare("
+        SELECT * FROM chapters 
+        WHERE book_id = :bid AND is_active = 1 
+        ORDER BY chapter_number ASC
+    ");
+    $stmtCh->execute([':bid' => $resource['id']]);
+    $dbChapters = $stmtCh->fetchAll();
+    if (!empty($dbChapters)) {
+        foreach ($dbChapters as $ch) {
+            $chapters[] = [
+                'no' => (int)$ch['chapter_number'],
+                'title' => $ch['title'],
+                'title_hi' => $ch['title_hi'] ?? '',
+                'pdf' => $ch['pdf_url'],
+                'read' => $ch['read_online_url'] ?? ''
+            ];
+        }
+    }
+}
+
+if (empty($chapters) && !empty($resource['chapters_json'])) {
     $chapters = json_decode($resource['chapters_json'], true) ?: [];
 }
 
