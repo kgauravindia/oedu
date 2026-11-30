@@ -84,3 +84,6 @@ foreach ($lrBooks as $row) {
 
 $totalCount = (int)$pdo->query("SELECT COUNT(*) FROM books")->fetchColumn();
 echo "Populating completed! {$inserted} books inserted, {$updated} updated. Total active books in `books` table: {$totalCount}\n";
+
+// Ensure chapter-wise breakdown is also seeded
+require_once __DIR__ . '/seed_book_chapters.php';

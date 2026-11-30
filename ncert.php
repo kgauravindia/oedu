@@ -392,7 +392,7 @@ require_once __DIR__ . '/includes/header.php';
                         </p>
 
                         <!-- Key Book Specs -->
-                        <div style="display: flex; gap: 14px; font-size: 0.78rem; color: #64748B; background: #F8FAFC; padding: 10px 12px; border-radius: 8px; margin-bottom: 18px; border: 1px solid #F1F5F9;">
+                        <div style="display: flex; gap: 14px; font-size: 0.78rem; color: #64748B; background: #F8FAFC; padding: 10px 12px; border-radius: 8px; margin-bottom: 14px; border: 1px solid #F1F5F9;">
                             <div>
                                 <span style="color: #94A3B8; display: block;">Chapters</span>
                                 <strong style="color: #1E293B; font-size: 0.85rem;"><?= (int) $b['chapter_number'] ?> Chapters</strong>
@@ -404,6 +404,42 @@ require_once __DIR__ . '/includes/header.php';
                             <div style="border-left: 1px solid #E2E8F0; padding-left: 12px;">
                                 <span style="color: #94A3B8; display: block;">Source</span>
                                 <strong style="color: #16A34A; font-size: 0.85rem;">ncert.nic.in</strong>
+                            </div>
+                        </div>
+
+                        <!-- Chapter-Wise Quick Drawer -->
+                        <?php
+                        $cardChapters = [];
+                        if (!empty($b['chapters_json'])) {
+                            $cardChapters = json_decode($b['chapters_json'], true) ?: [];
+                        }
+                        $bId = (int)($b['id'] ?? rand(100, 99999));
+                        ?>
+                        <div style="margin-bottom: 16px;">
+                            <button type="button" onclick="toggleCardChapters('ch-card-<?= $bId ?>', this)" style="width: 100%; background: #F8FAFC; border: 1px dashed #CBD5E1; padding: 8px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; color: #475569; cursor: pointer; display: flex; align-items: center; justify-content: space-between; transition: all 0.2s ease;">
+                                <span>📑 Chapter-Wise PDFs (<?= count($cardChapters) ?> Chapters)</span>
+                                <span class="ch-arrow" style="font-size: 0.72rem; transition: transform 0.2s ease;">▼</span>
+                            </button>
+                            <div id="ch-card-<?= $bId ?>" class="card-chapters-drawer" style="display: none; max-height: 220px; overflow-y: auto; margin-top: 8px; border: 1px solid #E2E8F0; border-radius: 8px; background: #FAFAFA; padding: 6px 8px; font-size: 0.8rem;">
+                                <?php if (!empty($cardChapters)): ?>
+                                    <?php foreach ($cardChapters as $c): ?>
+                                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 5px 6px; border-bottom: 1px solid #F1F5F9; gap: 8px;">
+                                            <span style="font-weight: 600; color: #334155; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="<?= htmlspecialchars($c['title']) ?>">
+                                                <?= htmlspecialchars($c['title']) ?>
+                                            </span>
+                                            <div style="display: flex; gap: 4px; flex-shrink: 0;">
+                                                <?php if (!empty($c['read'])): ?>
+                                                    <a href="<?= htmlspecialchars($c['read']) ?>" target="_blank" rel="noopener noreferrer" style="font-size: 0.72rem; padding: 2px 6px; border-radius: 4px; background: #E2E8F0; color: #334155; text-decoration: none; font-weight: 600;">📖 Read</a>
+                                                <?php endif; ?>
+                                                <?php if (!empty($c['pdf'])): ?>
+                                                    <a href="<?= htmlspecialchars($c['pdf']) ?>" target="_blank" rel="noopener noreferrer" style="font-size: 0.72rem; padding: 2px 8px; border-radius: 4px; background: var(--primary, #FF6B00); color: #FFFFFF; text-decoration: none; font-weight: 700;">⬇️ PDF</a>
+                                                <?php endif; ?>
+                                            </div>
+                                        </div>
+                                    <?php endforeach; ?>
+                                <?php else: ?>
+                                    <div style="padding: 8px; color: #94A3B8; text-align: center;">Chapters loading...</div>
+                                <?php endif; ?>
                             </div>
                         </div>
                     </div>
@@ -553,6 +589,26 @@ require_once __DIR__ . '/includes/header.php';
             <p style="font-size: 0.82rem; color: #64748B; margin: 0;">Connect with verified 1-on-1 tutors for Class 9–12 Physics, Chemistry, Maths &amp; Biology.</p>
         </a>
     </div>
+
+    <script>
+    function toggleCardChapters(id, btn) {
+        var drawer = document.getElementById(id);
+        var arrow = btn.querySelector('.ch-arrow');
+        if (drawer.style.display === 'none' || drawer.style.display === '') {
+            drawer.style.display = 'block';
+            if (arrow) arrow.style.transform = 'rotate(180deg)';
+            btn.style.borderColor = 'var(--primary, #FF6B00)';
+            btn.style.background = '#FFF7ED';
+            btn.style.color = '#C2410C';
+        } else {
+            drawer.style.display = 'none';
+            if (arrow) arrow.style.transform = 'rotate(0deg)';
+            btn.style.borderColor = '#CBD5E1';
+            btn.style.background = '#F8FAFC';
+            btn.style.color = '#475569';
+        }
+    }
+    </script>
 
 </div>
 

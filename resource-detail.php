@@ -24,14 +24,18 @@ if ($bookRow) {
         'title' => $bookRow['title'],
         'title_hi' => $bookRow['title_hi'],
         'slug' => $bookRow['slug'],
+        'book_code' => $bookRow['book_code'],
         'class_number' => $bookRow['class_number'],
-        'subject_name' => $bookRow['subject_name'] ?? $bookRow['subject_name'],
+        'class_numeric' => $bookRow['class_numeric'],
+        'subject_name' => $bookRow['subject_name'] ?? 'General',
         'subject_id' => $bookRow['subject_id'],
         'board_code' => $bookRow['board_code'] ?? 'CBSE',
         'is_official' => 1,
         'official_source_url' => $bookRow['official_portal_url'],
         'download_url' => $bookRow['download_zip_url'],
         'content_body' => $bookRow['description'],
+        'total_chapters' => $bookRow['total_chapters'],
+        'chapters_json' => $bookRow['chapters_json'],
         'views_count' => $bookRow['views_count'],
         'language' => $bookRow['language'],
         'resource_type' => 'ncert_book'
@@ -57,6 +61,30 @@ if (!$resource) {
     die("Resource not found. <a href='learn.php'>Return to Library</a>");
 }
 
+// Parse Chapters
+$chapters = [];
+if (!empty($resource['chapters_json'])) {
+    $chapters = json_decode($resource['chapters_json'], true) ?: [];
+}
+
+$bookCode = $resource['book_code'] ?? '';
+if (empty($bookCode) && !empty($resource['official_source_url']) && preg_match('/([a-z0-9]+)=\d+/i', $resource['official_source_url'], $m)) {
+    $bookCode = $m[1];
+}
+
+if (empty($chapters) && !empty($bookCode)) {
+    $total = (int)($resource['total_chapters'] ?? $resource['chapter_number'] ?? 10);
+    for ($i = 1; $i <= $total; $i++) {
+        $pad = str_pad($i, 2, '0', STR_PAD_LEFT);
+        $chapters[] = [
+            'no' => $i,
+            'title' => "Chapter {$i}: Complete Chapter & Solutions",
+            'pdf' => "https://ncert.nic.in/textbook/pdf/{$bookCode}{$pad}.pdf",
+            'read' => "https://ncert.nic.in/textbook.php?{$bookCode}={$i}-{$total}"
+        ];
+    }
+}
+
 // Related resources
 $relStmt = $pdo->prepare("
     SELECT * FROM books 
@@ -72,9 +100,40 @@ if (empty($relatedResources)) {
     $relatedResources = $relStmt2->fetchAll();
 }
 
-$pageTitle = $resource['title'] . ' — NCERT Books & Chapter Notes | Online Education';
-$pageDescription = 'Free NCERT Textbook PDF download and online chapter reading for ' . ($resource['title']) . '. Updated with the latest 2024-2026 NEP rationalized syllabus for CBSE Board & Competitive exams.';
+$pageTitle = $resource['title'] . ' (PDF Download & Chapters) — NCERT Books | Online Education';
+$pageDescription = 'Download free chapter-wise NCERT PDFs and read online for ' . ($resource['title']) . '. Includes official prelims, solutions, and rationalized 2024-2026 syllabus.';
 $canonicalUrl = 'https://oedu.in/book/' . urlencode($resource['slug']);
+
+// Structured Data
+$bookSchema = [
+    '@context' => 'https://schema.org',
+    '@type' => 'Book',
+    'name' => $resource['title'],
+    'alternateName' => $resource['title_hi'] ?? '',
+    'url' => 'https://oedu.in/book/' . urlencode($resource['slug']),
+    'inLanguage' => $resource['language'],
+    'learningResourceType' => 'Textbook',
+    'educationalLevel' => $resource['class_number'],
+    'publisher' => [
+        '@type' => 'Organization',
+        'name' => 'NCERT (National Council of Educational Research and Training)',
+        'url' => 'https://ncert.nic.in'
+    ]
+];
+if (!empty($chapters)) {
+    $parts = [];
+    foreach ($chapters as $ch) {
+        $parts[] = [
+            '@type' => 'Chapter',
+            'position' => $ch['no'],
+            'name' => $ch['title'],
+            'url' => $ch['pdf']
+        ];
+    }
+    $bookSchema['hasPart'] = $parts;
+}
+$pageJsonLd = $bookSchema;
+
 require_once __DIR__ . '/includes/header.php';
 ?>
 
@@ -135,6 +194,99 @@ require_once __DIR__ . '/includes/header.php';
                     <?php endif; ?>
                 </div>
             </div>
+        <?php endif; ?>
+
+        <!-- Chapter-Wise List with PDF Links -->
+        <?php if (!empty($chapters)): ?>
+            <div id="chapters" style="margin-bottom: 36px; background: #FFFFFF; border: 1.5px solid #E2E8F0; border-radius: var(--radius-md, 12px); overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.03);">
+                <div style="background: linear-gradient(135deg, #F8FAFC 0%, #F1F5F9 100%); padding: 18px 24px; border-bottom: 1.5px solid #E2E8F0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                    <div>
+                        <h2 style="font-size: 1.25rem; font-weight: 800; color: #0F172A; margin: 0 0 4px 0; display: flex; align-items: center; gap: 8px;">
+                            <span>📑</span> Chapter-Wise PDF Downloads &amp; Reader
+                        </h2>
+                        <span style="font-size: 0.85rem; color: #64748B;">
+                            Official NCERT PDF links for <?= htmlspecialchars($resource['class_number']) ?> (<?= count($chapters) ?> Chapters)
+                        </span>
+                    </div>
+
+                    <!-- Fast Chapter Filter Input -->
+                    <div style="min-width: 200px;">
+                        <input 
+                            type="text" 
+                            id="chapterSearchInput" 
+                            placeholder="🔍 Filter chapters..." 
+                            onkeyup="filterChapterRows(this.value)"
+                            style="width: 100%; padding: 8px 12px; font-size: 0.82rem; border: 1.5px solid #CBD5E1; border-radius: 6px; outline: none; background: #FFFFFF;"
+                        >
+                    </div>
+                </div>
+
+                <!-- Auxiliary Downloads: Prelims & Complete ZIP -->
+                <div style="padding: 12px 20px; background: #FFFBEB; border-bottom: 1px solid #FEF3C7; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; font-size: 0.84rem;">
+                    <span style="font-weight: 700; color: #92400E;">⚡ Quick Links:</span>
+                    <?php if (!empty($bookCode)): ?>
+                        <a href="https://ncert.nic.in/textbook/pdf/<?= htmlspecialchars($bookCode) ?>ps.pdf" target="_blank" rel="noopener noreferrer" style="color: #B45309; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 4px;">
+                            📄 Prelims &amp; Table of Contents PDF ↗
+                        </a>
+                        <span style="color: #FDE68A;">|</span>
+                    <?php endif; ?>
+                    <?php if (!empty($resource['download_url'])): ?>
+                        <a href="<?= htmlspecialchars($resource['download_url']) ?>" target="_blank" rel="noopener noreferrer" style="color: #EA580C; text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 4px;">
+                            📦 Download All Chapters (.ZIP) ↗
+                        </a>
+                    <?php endif; ?>
+                </div>
+
+                <!-- Chapter Rows List -->
+                <div id="chaptersListContainer" style="display: flex; flex-direction: column;">
+                    <?php foreach ($chapters as $index => $ch): ?>
+                        <div class="chapter-item-row" data-title="<?= strtolower(htmlspecialchars($ch['title'])) ?>" data-no="<?= (int)($ch['no'] ?? ($index + 1)) ?>" style="display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; border-bottom: 1px solid #F1F5F9; gap: 16px; flex-wrap: wrap; transition: background 0.15s ease;" onmouseover="this.style.background='#F8FAFC';" onmouseout="this.style.background='transparent';">
+                            <div style="display: flex; align-items: center; gap: 14px; flex: 1; min-width: 240px;">
+                                <span style="background: #EFF6FF; color: #1D4ED8; font-weight: 800; font-size: 0.78rem; padding: 4px 10px; border-radius: 6px; border: 1px solid #DBEAFE; white-space: nowrap;">
+                                    Ch <?= str_pad((int)($ch['no'] ?? ($index + 1)), 2, '0', STR_PAD_LEFT) ?>
+                                </span>
+                                <div>
+                                    <div style="font-weight: 700; font-size: 0.94rem; color: #1E293B; line-height: 1.4;">
+                                        <?= htmlspecialchars($ch['title']) ?>
+                                    </div>
+                                    <span style="font-size: 0.75rem; color: #94A3B8;">
+                                        Official NCERT PDF • Free Educational Access
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div style="display: flex; gap: 8px; align-items: center;">
+                                <?php if (!empty($ch['read'])): ?>
+                                    <a href="<?= htmlspecialchars($ch['read']) ?>" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding: 7px 12px; font-size: 0.78rem; font-weight: 700; border-color: #CBD5E1; color: #334155; display: inline-flex; align-items: center; gap: 5px;" title="Read Flipbook Online">
+                                        <span>📖</span> Flipbook ↗
+                                    </a>
+                                <?php endif; ?>
+                                <?php if (!empty($ch['pdf'])): ?>
+                                    <a href="<?= htmlspecialchars($ch['pdf']) ?>" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 7px 14px; font-size: 0.78rem; font-weight: 700; background: var(--primary, #FF6B00); display: inline-flex; align-items: center; gap: 5px;" title="Direct Chapter PDF">
+                                        <span>⬇️</span> Download PDF
+                                    </a>
+                                <?php endif; ?>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+
+            <script>
+            function filterChapterRows(keyword) {
+                var q = keyword.toLowerCase().trim();
+                var rows = document.querySelectorAll('.chapter-item-row');
+                rows.forEach(function(row) {
+                    var title = row.getAttribute('data-title') || '';
+                    var no = row.getAttribute('data-no') || '';
+                    if (q === '' || title.indexOf(q) !== -1 || ('chapter ' + no).indexOf(q) !== -1 || ('ch ' + no).indexOf(q) !== -1) {
+                        row.style.display = 'flex';
+                    } else {
+                        row.style.display = 'none';
+                    }
+                });
+            }
+            </script>
         <?php endif; ?>
 
         <!-- Body / Chapter Explanation -->
