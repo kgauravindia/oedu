@@ -39,9 +39,15 @@ $pageTitle = $resource['title'] . ' — Online Education Learn | Online Educatio
 require_once __DIR__ . '/includes/header.php';
 ?>
 
-<div style="margin-bottom: 20px;">
-    <a href="learn.php" style="font-size: 0.85rem; color: var(--primary); font-weight: 600;">
-        ← Back to Online Education Learn Library
+<div style="margin-bottom: 20px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap;">
+    <?php if (($resource['resource_type'] ?? '') === 'ncert_book'): ?>
+        <a href="ncert.php" style="font-size: 0.85rem; color: var(--primary); font-weight: 700; text-decoration: none;">
+            ← Back to NCERT Books Library
+        </a>
+        <span style="color: #CBD5E1;">|</span>
+    <?php endif; ?>
+    <a href="learn.php" style="font-size: 0.85rem; color: var(--slate-muted); font-weight: 600; text-decoration: none;">
+        All Learning Resources
     </a>
 </div>
 
@@ -71,15 +77,24 @@ require_once __DIR__ . '/includes/header.php';
         <?php endif; ?>
 
         <!-- Source & Compliance Banner -->
-        <?php if (!empty($resource['official_source_url'])): ?>
+        <?php if (!empty($resource['official_source_url']) || !empty($resource['download_url'])): ?>
             <div style="background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: var(--radius-md); padding: 16px; margin-bottom: 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
                 <div>
                     <strong style="color: #166534; font-size: 0.9rem; display: block;">Authorized Educational Source Link</strong>
-                    <span style="font-size: 0.82rem; color: #15803D;">Direct official textbook portal provided by NCERT / Ministry of Education.</span>
+                    <span style="font-size: 0.82rem; color: #15803D;">Direct official textbook portal and downloads provided by NCERT / Ministry of Education.</span>
                 </div>
-                <a href="<?= htmlspecialchars($resource['official_source_url']) ?>" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 8px 18px; font-size: 0.85rem;">
-                    Open Official Textbook ↗
-                </a>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <?php if (!empty($resource['official_source_url'])): ?>
+                        <a href="<?= htmlspecialchars($resource['official_source_url']) ?>" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding: 8px 16px; font-size: 0.85rem; border-color: #16A34A; color: #166534; font-weight: 700;">
+                            📖 Read Online ↗
+                        </a>
+                    <?php endif; ?>
+                    <?php if (!empty($resource['download_url'])): ?>
+                        <a href="<?= htmlspecialchars($resource['download_url']) ?>" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 8px 18px; font-size: 0.85rem; background: var(--primary); font-weight: 700;">
+                            ⬇️ Download Complete ZIP
+                        </a>
+                    <?php endif; ?>
+                </div>
             </div>
         <?php endif; ?>
 

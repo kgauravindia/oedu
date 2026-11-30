@@ -62,6 +62,24 @@ require_once __DIR__ . '/includes/header.php';
             🏛️ 100% Free Public Learning Access
         </div>
     </div>
+
+    <!-- Featured NCERT Books Banner -->
+    <div style="background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%); border: 1.5px solid #FDBA74; border-radius: 12px; padding: 18px 24px; margin-top: 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+        <div style="display: flex; align-items: center; gap: 14px;">
+            <span style="font-size: 2.2rem;">📚</span>
+            <div>
+                <strong style="color: #9A3412; font-size: 1.05rem; display: block; margin-bottom: 2px;">
+                    Dedicated NCERT Textbooks Portal (Class 1 to 12)
+                </strong>
+                <span style="font-size: 0.88rem; color: #C2410C;">
+                    Looking specifically for NCERT books? Browse by class and download official 2024–2026 NEP rationalized edition PDFs &amp; chapter ZIPs.
+                </span>
+            </div>
+        </div>
+        <a href="ncert.php" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.88rem; font-weight: 700; white-space: nowrap;">
+            Open NCERT Books Portal →
+        </a>
+    </div>
 </div>
 
 <!-- Filters Bar -->

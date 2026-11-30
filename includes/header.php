@@ -277,6 +277,9 @@ $ogType = $pageOgType ?? 'website';
                 <a href="institute.php" class="ribbon-item <?= basename($_SERVER['PHP_SELF']) == 'institute.php' || basename($_SERVER['PHP_SELF']) == 'institute-detail.php' ? 'active' : '' ?>">
                     <span>🏢</span> Institutes <span class="ribbon-badge">17K+</span>
                 </a>
+                <a href="ncert.php" class="ribbon-item <?= basename($_SERVER['PHP_SELF']) == 'ncert.php' ? 'active' : '' ?>">
+                    <span>📚</span> NCERT Books <span class="ribbon-badge">Class 1–12</span>
+                </a>
                 <a href="syllabus.php" class="ribbon-item <?= basename($_SERVER['PHP_SELF']) == 'syllabus.php' ? 'active' : '' ?>">
                     <span>📖</span> Syllabus <span class="ribbon-badge">CBSE • CUET</span>
                 </a>
@@ -368,6 +371,11 @@ $ogType = $pageOgType ?? 'website';
             <!-- Academics & Admissions Group -->
             <div class="drawer-nav-group">
                 <div class="drawer-nav-heading">Syllabus &amp; Entrances</div>
+                <a href="ncert.php" class="drawer-nav-link <?= basename($_SERVER['PHP_SELF']) == 'ncert.php' ? 'active' : '' ?>">
+                    <span class="drawer-nav-icon">📚</span>
+                    <span class="drawer-nav-text">NCERT Textbooks (Class 1–12)</span>
+                    <span class="drawer-badge" style="background:#FEF3C7;color:#92400E;">Free PDF</span>
+                </a>
                 <a href="syllabus.php" class="drawer-nav-link <?= basename($_SERVER['PHP_SELF']) == 'syllabus.php' ? 'active' : '' ?>">
                     <span class="drawer-nav-icon">📖</span>
                     <span class="drawer-nav-text">Official Syllabus (CBSE • CUET • JEE)</span>

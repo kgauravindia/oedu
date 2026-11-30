@@ -59,6 +59,7 @@ function generateSitemapXmlContent(string $section, string $siteUrl, PDO $pdo): 
             ['loc' => '/school/', 'priority' => '0.9', 'freq' => 'daily'],
             ['loc' => '/search.php', 'priority' => '0.8', 'freq' => 'weekly'],
             ['loc' => '/syllabus.php', 'priority' => '0.8', 'freq' => 'weekly'],
+            ['loc' => '/ncert.php', 'priority' => '0.95', 'freq' => 'daily'],
             ['loc' => '/exam.php', 'priority' => '0.8', 'freq' => 'weekly'],
             ['loc' => '/scholarship.php', 'priority' => '0.8', 'freq' => 'weekly'],
             ['loc' => '/government.php', 'priority' => '0.7', 'freq' => 'monthly'],
@@ -84,6 +85,20 @@ function generateSitemapXmlContent(string $section, string $siteUrl, PDO $pdo): 
             $xml .= "        <priority>{$p['priority']}</priority>\n";
             $xml .= "    </url>\n";
         }
+
+        // Add Individual NCERT & Learning Resources
+        try {
+            $stmtRes = $pdo->query("SELECT slug, updated_at FROM learning_resource WHERE slug IS NOT NULL AND slug != '' ORDER BY id DESC");
+            while ($r = $stmtRes->fetch()) {
+                $lastmod = !empty($r['updated_at']) ? substr($r['updated_at'], 0, 10) : $today;
+                $xml .= "    <url>\n";
+                $xml .= "        <loc>" . htmlspecialchars("{$siteUrl}/resource-detail.php?slug=" . urlencode($r['slug'])) . "</loc>\n";
+                $xml .= "        <lastmod>{$lastmod}</lastmod>\n";
+                $xml .= "        <changefreq>weekly</changefreq>\n";
+                $xml .= "        <priority>0.85</priority>\n";
+                $xml .= "    </url>\n";
+            }
+        } catch (Throwable $e) {}
     } elseif ($section === 'universities') {
         $stmt = $pdo->query("SELECT slug, updated_at FROM university WHERE slug IS NOT NULL AND slug != '' ORDER BY id ASC");
         while ($row = $stmt->fetch()) {
