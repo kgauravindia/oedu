@@ -415,6 +415,8 @@ $chapterDatasets = [
     ]
 ];
 
+require_once __DIR__ . '/create_chapters_table.php';
+
 // Helper: Generates standard sequential chapters for any book without a custom manual map
 function generateDefaultChapters(string $bookCode, int $totalChapters, string $bookTitle): array {
     $chapters = [];
@@ -431,12 +433,33 @@ function generateDefaultChapters(string $bookCode, int $totalChapters, string $b
     return $chapters;
 }
 
-$stmtAll = $pdo->query("SELECT id, slug, book_code, total_chapters, title FROM books WHERE is_active = 1");
+$stmtAll = $pdo->query("SELECT id, slug, book_code, total_chapters, title, chapters_json FROM books WHERE is_active = 1");
 $allBooks = $stmtAll->fetchAll();
 
 $stmtUpd = $pdo->prepare("UPDATE books SET chapters_json = ?, total_chapters = ? WHERE id = ?");
+$stmtChapterUpsert = $pdo->prepare("
+    INSERT INTO chapters (
+        book_id, chapter_number, title, title_hi, slug, 
+        pdf_url, read_online_url, summary, downloads_count, views_count, 
+        is_active, created_at, updated_at
+    ) VALUES (
+        ?, ?, ?, ?, ?,
+        ?, ?, ?, ?, ?,
+        1, NOW(), NOW()
+    )
+    ON DUPLICATE KEY UPDATE
+        title = VALUES(title),
+        title_hi = VALUES(title_hi),
+        slug = VALUES(slug),
+        pdf_url = VALUES(pdf_url),
+        read_online_url = VALUES(read_online_url),
+        summary = VALUES(summary),
+        updated_at = NOW()
+");
 
 $updatedCount = 0;
+$chaptersCount = 0;
+
 foreach ($allBooks as $b) {
     $slug = $b['slug'];
     $code = $b['book_code'] ?: 'ncert';
@@ -445,6 +468,15 @@ foreach ($allBooks as $b) {
     if (isset($chapterDatasets[$slug])) {
         $chList = $chapterDatasets[$slug]['chapters'];
         $total = count($chList);
+    } elseif (!empty($b['chapters_json'])) {
+        $decoded = json_decode($b['chapters_json'], true);
+        if (!empty($decoded) && is_array($decoded)) {
+            $chList = $decoded;
+            $total = count($chList);
+        } else {
+            $chList = generateDefaultChapters($code, $total > 0 ? $total : 12, $b['title']);
+            $total = count($chList);
+        }
     } else {
         $chList = generateDefaultChapters($code, $total > 0 ? $total : 12, $b['title']);
         $total = count($chList);
@@ -452,7 +484,26 @@ foreach ($allBooks as $b) {
 
     $json = json_encode($chList, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
     $stmtUpd->execute([$json, $total, $b['id']]);
+
+    foreach ($chList as $ch) {
+        $chNum = (int)($ch['no'] ?? 1);
+        $chTitle = $ch['title'] ?? "Chapter {$chNum}";
+        $chTitleHi = $ch['title_hi'] ?? null;
+        $chSlug = $slug . '-chapter-' . $chNum;
+        $chPdf = $ch['pdf'] ?? "https://ncert.nic.in/textbook/pdf/{$code}" . str_pad($chNum, 2, '0', STR_PAD_LEFT) . ".pdf";
+        $chRead = $ch['read'] ?? "https://ncert.nic.in/textbook.php?{$code}={$chNum}-{$total}";
+        $chSummary = $ch['summary'] ?? null;
+        $chDownloads = rand(1200, 8500);
+        $chViews = rand(3500, 22000);
+
+        $stmtChapterUpsert->execute([
+            $b['id'], $chNum, $chTitle, $chTitleHi, $chSlug,
+            $chPdf, $chRead, $chSummary, $chDownloads, $chViews
+        ]);
+        $chaptersCount++;
+    }
+
     $updatedCount++;
 }
 
-echo "Successfully updated chapter lists for {$updatedCount} books in `books` table!\n";
+echo "Successfully updated and synced {$updatedCount} books and {$chaptersCount} relational chapters in `books` & `chapters` tables!\n";
