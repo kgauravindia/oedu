@@ -31,7 +31,8 @@ function generateSitemapXmlContent(string $section, string $siteUrl, PDO $pdo): 
             'colleges-3' => 'sitemap-colleges-3.xml',
             'institutes' => 'sitemap-institutes.xml',
             'schools' => 'sitemap-schools.xml',
-            'law-colleges' => 'sitemap-law-colleges.xml'
+            'law-colleges' => 'sitemap-law-colleges.xml',
+            'books' => 'sitemap-books.xml'
         ];
 
         $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
@@ -178,6 +179,19 @@ function generateSitemapXmlContent(string $section, string $siteUrl, PDO $pdo): 
                 $xml .= "        <lastmod>{$lastmod}</lastmod>\n";
                 $xml .= "        <changefreq>monthly</changefreq>\n";
                 $xml .= "        <priority>0.8</priority>\n";
+                $xml .= "    </url>\n";
+            }
+        } catch (Throwable $e) {}
+    } elseif ($section === 'books') {
+        try {
+            $stmt = $pdo->query("SELECT slug, updated_at FROM books WHERE is_active = 1 AND slug IS NOT NULL AND slug != '' ORDER BY class_numeric DESC, id ASC");
+            while ($row = $stmt->fetch()) {
+                $lastmod = !empty($row['updated_at']) ? substr($row['updated_at'], 0, 10) : $today;
+                $xml .= "    <url>\n";
+                $xml .= "        <loc>" . htmlspecialchars("{$siteUrl}/book/" . urlencode($row['slug'])) . "</loc>\n";
+                $xml .= "        <lastmod>{$lastmod}</lastmod>\n";
+                $xml .= "        <changefreq>weekly</changefreq>\n";
+                $xml .= "        <priority>0.9</priority>\n";
                 $xml .= "    </url>\n";
             }
         } catch (Throwable $e) {}

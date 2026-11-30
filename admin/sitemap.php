@@ -19,19 +19,25 @@ try {
     $lawCollegeCount = (int)$pdo->query("SELECT COUNT(DISTINCT slug) FROM `law_college` WHERE status = 'ACTIVE' AND slug IS NOT NULL AND slug != ''")->fetchColumn();
 } catch (Throwable $e) {}
 
-$totalUrls = $uniCount + $collegeCount + $instituteCount + $schoolCount + $lawCollegeCount + 23; // 23 core portal pages
+$bookCount = 0;
+try {
+    $bookCount = (int)$pdo->query("SELECT COUNT(*) FROM `books` WHERE is_active = 1 AND slug IS NOT NULL AND slug != ''")->fetchColumn();
+} catch (Throwable $e) {}
+
+$totalUrls = $uniCount + $collegeCount + $instituteCount + $schoolCount + $lawCollegeCount + $bookCount + 24;
 
 // File definitions
 $sitemapFiles = [
-    'sitemap.xml' => ['title' => 'Master Sitemap Index', 'type' => 'index', 'urls' => 8],
-    'sitemap-main.xml' => ['title' => 'Core Portal Pages', 'type' => 'main', 'urls' => 23],
+    'sitemap.xml' => ['title' => 'Master Sitemap Index', 'type' => 'index', 'urls' => 9],
+    'sitemap-main.xml' => ['title' => 'Core Portal Pages', 'type' => 'main', 'urls' => 24],
     'sitemap-universities.xml' => ['title' => 'All Universities (/university/)', 'type' => 'universities', 'urls' => $uniCount],
     'sitemap-colleges-1.xml' => ['title' => 'Colleges Part 1 (1–25,000)', 'type' => 'colleges-1', 'urls' => min(25000, $collegeCount)],
     'sitemap-colleges-2.xml' => ['title' => 'Colleges Part 2 (25,001–50,000)', 'type' => 'colleges-2', 'urls' => max(0, min(25000, $collegeCount - 25000))],
     'sitemap-colleges-3.xml' => ['title' => 'Colleges Part 3 (50,001+)', 'type' => 'colleges-3', 'urls' => max(0, $collegeCount - 50000)],
     'sitemap-institutes.xml' => ['title' => 'Standalone Institutes (/institute/)', 'type' => 'institutes', 'urls' => $instituteCount],
     'sitemap-schools.xml' => ['title' => 'CBSE Schools (/school/cbse-school-name)', 'type' => 'schools', 'urls' => $schoolCount],
-    'sitemap-law-colleges.xml' => ['title' => 'Law Colleges (/law-college/)', 'type' => 'law-colleges', 'urls' => $lawCollegeCount]
+    'sitemap-law-colleges.xml' => ['title' => 'Law Colleges (/law-college/)', 'type' => 'law-colleges', 'urls' => $lawCollegeCount],
+    'sitemap-books.xml' => ['title' => 'NCERT Textbooks (/book/ or resource-detail.php?slug=)', 'type' => 'books', 'urls' => $bookCount]
 ];
 
 define('SITEMAP_INTERNAL_CALL', true);

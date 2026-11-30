@@ -8,34 +8,73 @@ if (!$slug) {
     exit;
 }
 
-$stmt = $pdo->prepare("
-    SELECT lr.*, b.code as board_code, b.name as board_name, s.name as subject_name
-    FROM learning_resource lr
-    LEFT JOIN board b ON lr.board_id = b.id
-    LEFT JOIN subject s ON lr.subject_id = s.id
-    WHERE lr.slug = :slug
+$stmtBook = $pdo->prepare("
+    SELECT b.*, s.name as subject_name
+    FROM books b
+    LEFT JOIN subject s ON b.subject_id = s.id
+    WHERE b.slug = :slug
     LIMIT 1
 ");
-$stmt->execute([':slug' => $slug]);
-$resource = $stmt->fetch();
+$stmtBook->execute([':slug' => $slug]);
+$bookRow = $stmtBook->fetch();
+
+if ($bookRow) {
+    $resource = [
+        'id' => $bookRow['id'],
+        'title' => $bookRow['title'],
+        'title_hi' => $bookRow['title_hi'],
+        'slug' => $bookRow['slug'],
+        'class_number' => $bookRow['class_number'],
+        'subject_name' => $bookRow['subject_name'] ?? $bookRow['subject_name'],
+        'subject_id' => $bookRow['subject_id'],
+        'board_code' => $bookRow['board_code'] ?? 'CBSE',
+        'is_official' => 1,
+        'official_source_url' => $bookRow['official_portal_url'],
+        'download_url' => $bookRow['download_zip_url'],
+        'content_body' => $bookRow['description'],
+        'views_count' => $bookRow['views_count'],
+        'language' => $bookRow['language'],
+        'resource_type' => 'ncert_book'
+    ];
+    $pdo->prepare("UPDATE books SET views_count = views_count + 1 WHERE id = :id")->execute([':id' => $bookRow['id']]);
+} else {
+    $stmt = $pdo->prepare("
+        SELECT lr.*, b.code as board_code, b.name as board_name, s.name as subject_name
+        FROM learning_resource lr
+        LEFT JOIN board b ON lr.board_id = b.id
+        LEFT JOIN subject s ON lr.subject_id = s.id
+        WHERE lr.slug = :slug
+        LIMIT 1
+    ");
+    $stmt->execute([':slug' => $slug]);
+    $resource = $stmt->fetch();
+    if ($resource) {
+        $pdo->prepare("UPDATE learning_resource SET views_count = views_count + 1 WHERE id = :id")->execute([':id' => $resource['id']]);
+    }
+}
 
 if (!$resource) {
     die("Resource not found. <a href='learn.php'>Return to Library</a>");
 }
 
-// Increment view count
-$pdo->prepare("UPDATE learning_resource SET views_count = views_count + 1 WHERE id = :id")->execute([':id' => $resource['id']]);
-
 // Related resources
 $relStmt = $pdo->prepare("
-    SELECT * FROM learning_resource 
-    WHERE subject_id = :sid AND id != :id 
+    SELECT * FROM books 
+    WHERE subject_id = :sid AND id != :id AND is_active = 1
     LIMIT 3
 ");
-$relStmt->execute([':sid' => $resource['subject_id'], ':id' => $resource['id']]);
+$relStmt->execute([':sid' => $resource['subject_id'] ?? 0, ':id' => $resource['id'] ?? 0]);
 $relatedResources = $relStmt->fetchAll();
 
-$pageTitle = $resource['title'] . ' — Online Education Learn | Online Education';
+if (empty($relatedResources)) {
+    $relStmt2 = $pdo->prepare("SELECT * FROM learning_resource WHERE subject_id = :sid AND id != :id LIMIT 3");
+    $relStmt2->execute([':sid' => $resource['subject_id'] ?? 0, ':id' => $resource['id'] ?? 0]);
+    $relatedResources = $relStmt2->fetchAll();
+}
+
+$pageTitle = $resource['title'] . ' — NCERT Books & Chapter Notes | Online Education';
+$pageDescription = 'Free NCERT Textbook PDF download and online chapter reading for ' . ($resource['title']) . '. Updated with the latest 2024-2026 NEP rationalized syllabus for CBSE Board & Competitive exams.';
+$canonicalUrl = 'https://oedu.in/book/' . urlencode($resource['slug']);
 require_once __DIR__ . '/includes/header.php';
 ?>
 

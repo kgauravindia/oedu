@@ -3,70 +3,72 @@
 // Aligned with NEP 2020 Rationalized Curriculum (2024–2026)
 require_once __DIR__ . '/includes/db.php';
 
+// Auto-initialize `books` table if not yet created on deployment
+try {
+    $pdo->query("SELECT 1 FROM books LIMIT 1");
+} catch (Throwable $e) {
+    @require_once __DIR__ . '/database/create_books_table.php';
+    @require_once __DIR__ . '/database/seed_books_table.php';
+}
+
 $selectedClass = trim($_GET['class'] ?? '');
 $selectedSubject = trim($_GET['subject'] ?? '');
 $selectedLang = trim($_GET['lang'] ?? '');
 $searchKeyword = trim($_GET['q'] ?? '');
 
-// Base query for NCERT books
+// Base query for NCERT books from dedicated `books` table
 $sql = "
-    SELECT lr.*, s.name as subject_name, s.slug as subject_slug, el.name as level_name
-    FROM learning_resource lr
-    LEFT JOIN subject s ON lr.subject_id = s.id
-    LEFT JOIN education_level el ON lr.education_level_id = el.id
-    WHERE lr.resource_type = 'ncert_book'
+    SELECT b.*, s.slug as subject_slug, el.name as level_name
+    FROM books b
+    LEFT JOIN subject s ON b.subject_id = s.id
+    LEFT JOIN education_level el ON b.education_level_id = el.id
+    WHERE b.is_active = 1
 ";
 $params = [];
 
 if ($selectedClass !== '' && $selectedClass !== 'all') {
-    $sql .= " AND lr.class_number = :class";
+    $sql .= " AND b.class_number = :class";
     $params[':class'] = $selectedClass;
 }
 
 if ($selectedSubject !== '' && $selectedSubject !== 'all') {
-    $sql .= " AND (s.slug = :subject OR s.name = :subject_name)";
+    $sql .= " AND (s.slug = :subject OR b.subject_name = :subject_name)";
     $params[':subject'] = $selectedSubject;
     $params[':subject_name'] = $selectedSubject;
 }
 
 if ($selectedLang !== '' && $selectedLang !== 'all') {
-    $sql .= " AND (lr.language = :lang OR lr.language = 'bilingual')";
+    $sql .= " AND (b.language = :lang OR b.language = 'bilingual')";
     $params[':lang'] = $selectedLang;
 }
 
 if ($searchKeyword !== '') {
-    $sql .= " AND (lr.title LIKE :kw OR lr.title_hi LIKE :kw OR lr.content_body LIKE :kw OR s.name LIKE :kw)";
+    $sql .= " AND (b.title LIKE :kw OR b.title_hi LIKE :kw OR b.description LIKE :kw OR b.subject_name LIKE :kw)";
     $params[':kw'] = '%' . $searchKeyword . '%';
 }
 
 // Order by class descending (12 down to 1), then title
-$sql .= " ORDER BY 
-    CASE lr.class_number
-        WHEN 'Class 12' THEN 12
-        WHEN 'Class 11' THEN 11
-        WHEN 'Class 10' THEN 10
-        WHEN 'Class 9' THEN 9
-        WHEN 'Class 8' THEN 8
-        WHEN 'Class 7' THEN 7
-        WHEN 'Class 6' THEN 6
-        WHEN 'Class 5' THEN 5
-        WHEN 'Class 4' THEN 4
-        WHEN 'Class 3' THEN 3
-        WHEN 'Class 2' THEN 2
-        WHEN 'Class 1' THEN 1
-        ELSE 0
-    END DESC, lr.title ASC";
+$sql .= " ORDER BY b.class_numeric DESC, b.title ASC";
 
 $stmt = $pdo->prepare($sql);
 $stmt->execute($params);
-$books = $stmt->fetchAll();
+$rawBooks = $stmt->fetchAll();
+
+// Map attributes for template consistency
+$books = array_map(function($b) {
+    $b['official_source_url'] = $b['official_portal_url'] ?? '';
+    $b['download_url'] = $b['download_zip_url'] ?? '';
+    $b['content_body'] = $b['description'] ?? '';
+    $b['chapter_number'] = $b['total_chapters'] ?? 0;
+    return $b;
+}, $rawBooks);
 
 // Distinct subjects available in NCERT books
 $subjects = $pdo->query("
     SELECT DISTINCT s.id, s.name, s.slug 
     FROM subject s 
-    INNER JOIN learning_resource lr ON s.id = lr.subject_id 
-    WHERE lr.resource_type = 'ncert_book'
+    INNER JOIN books b ON s.id = b.subject_id 
+    WHERE b.is_active = 1
     ORDER BY s.name ASC
 ")->fetchAll();
 
@@ -370,7 +372,7 @@ require_once __DIR__ . '/includes/header.php';
 
                         <!-- Book Title -->
                         <h2 style="font-size: 1.15rem; font-weight: 800; color: #0F172A; line-height: 1.4; margin-bottom: 4px;">
-                            <a href="resource-detail.php?slug=<?= urlencode($b['slug']) ?>" style="color: inherit; text-decoration: none;">
+                            <a href="book/<?= urlencode($b['slug']) ?>" style="color: inherit; text-decoration: none;">
                                 <?= htmlspecialchars($b['title']) ?>
                             </a>
                         </h2>
@@ -414,7 +416,7 @@ require_once __DIR__ . '/includes/header.php';
                                 <span>📖</span> Read Online ↗
                             </a>
                         <?php else: ?>
-                            <a href="resource-detail.php?slug=<?= urlencode($b['slug']) ?>" class="btn btn-outline" style="font-size: 0.82rem; padding: 9px 12px; justify-content: center; font-weight: 700; border-color: #CBD5E1; color: #1E293B;">
+                            <a href="book/<?= urlencode($b['slug']) ?>" class="btn btn-outline" style="font-size: 0.82rem; padding: 9px 12px; justify-content: center; font-weight: 700; border-color: #CBD5E1; color: #1E293B;">
                                 📖 View Book
                             </a>
                         <?php endif; ?>

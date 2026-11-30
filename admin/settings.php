@@ -81,7 +81,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'sitemap-colleges-3.xml' => 'colleges-3',
                 'sitemap-institutes.xml' => 'institutes',
                 'sitemap-schools.xml' => 'schools',
-                'sitemap-law-colleges.xml' => 'law-colleges'
+                'sitemap-law-colleges.xml' => 'law-colleges',
+                'sitemap-books.xml' => 'books'
             ];
             $scnt = 0;
             foreach ($sitemapFiles as $fn => $sec) {

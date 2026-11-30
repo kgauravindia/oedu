@@ -14,3 +14,4 @@ Sitemap: https://oedu.in/sitemap-colleges-3.xml
 Sitemap: https://oedu.in/sitemap-institutes.xml
 Sitemap: https://oedu.in/sitemap-schools.xml
 Sitemap: https://oedu.in/sitemap-law-colleges.xml
+Sitemap: https://oedu.in/sitemap-books.xml
