@@ -75,6 +75,7 @@
                     <h3>Online Education Network</h3>
                     <ul>
                         <li><a href="about.php">About Online Education</a></li>
+                        <li><a href="helps">How OEDU Helps People</a></li>
                         <li><a href="mission.php">Our Mission &amp; Purpose</a></li>
                         <li><a href="vision.php">Our Vision 2030</a></li>
                         <li><a href="contact.php">Contact &amp; Verification Desk</a></li>

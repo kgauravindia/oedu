@@ -336,6 +336,64 @@ require_once __DIR__ . '/includes/header.php';
     <?php endif; ?>
 </section>
 
+<!-- HOW OEDU HELPS PEOPLE -->
+<section style="margin-bottom: 40px;">
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 18px; flex-wrap: wrap; gap: 10px;">
+        <div>
+            <span style="font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; color: var(--orange-dark); background: var(--orange-light); border: 1px solid var(--orange-border); padding: 3px 10px; border-radius: 999px; display: inline-block; margin-bottom: 6px;">
+                🤝 Public Education Support
+            </span>
+            <h2 style="font-size: 1.45rem; font-weight: 800; color: #111827; margin-bottom: 4px;">
+                How OEDU Helps People
+            </h2>
+            <p style="font-size: 0.86rem; color: #6B7280; margin: 0;">
+                One free, transparent platform helping students, parents, and educators across all 36 States &amp; UTs.
+            </p>
+        </div>
+        <a href="helps" class="btn btn-outline" style="font-size: 0.82rem; padding: 7px 14px;">
+            Explore Full Guide →
+        </a>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+        <div style="background: #FFFFFF; border: 1.5px solid #E5E7EB; border-top: 3px solid var(--orange); border-radius: var(--radius-md); padding: 18px;">
+            <div style="font-size: 1.6rem; margin-bottom: 8px;">📚</div>
+            <h3 style="font-size: 1rem; font-weight: 800; color: #111827; margin-bottom: 6px;">Free Textbooks &amp; Syllabi</h3>
+            <p style="font-size: 0.83rem; color: #4B5563; line-height: 1.55; margin-bottom: 10px;">
+                Chapter-wise PDF downloads for Class 1–12 NCERT books (NEP 2024–26) and CBSE/State board syllabi.
+            </p>
+            <a href="ncert.php" style="font-size: 0.8rem; font-weight: 700; color: var(--orange-dark);">Download Books →</a>
+        </div>
+
+        <div style="background: #FFFFFF; border: 1.5px solid #E5E7EB; border-top: 3px solid #2563EB; border-radius: var(--radius-md); padding: 18px;">
+            <div style="font-size: 1.6rem; margin-bottom: 8px;">🏛️</div>
+            <h3 style="font-size: 1rem; font-weight: 800; color: #111827; margin-bottom: 6px;">Verified Institution Finder</h3>
+            <p style="font-size: 0.83rem; color: #4B5563; line-height: 1.55; margin-bottom: 10px;">
+                Search 106,000+ Universities, Colleges, CBSE Schools &amp; Law Colleges by State, District &amp; AISHE code.
+            </p>
+            <a href="search.php" style="font-size: 0.8rem; font-weight: 700; color: #2563EB;">Search Institutions →</a>
+        </div>
+
+        <div style="background: #FFFFFF; border: 1.5px solid #E5E7EB; border-top: 3px solid #16A34A; border-radius: var(--radius-md); padding: 18px;">
+            <div style="font-size: 1.6rem; margin-bottom: 8px;">🎯</div>
+            <h3 style="font-size: 1rem; font-weight: 800; color: #111827; margin-bottom: 6px;">Exams &amp; Scholarships</h3>
+            <p style="font-size: 0.83rem; color: #4B5563; line-height: 1.55; margin-bottom: 10px;">
+                Direct links to official JEE, NEET, CUET &amp; UPSC portals plus central and state scholarship guides.
+            </p>
+            <a href="exam.php" style="font-size: 0.8rem; font-weight: 700; color: #16A34A;">View Exams &amp; Aid →</a>
+        </div>
+
+        <div style="background: #FFFFFF; border: 1.5px solid #E5E7EB; border-top: 3px solid #111827; border-radius: var(--radius-md); padding: 18px;">
+            <div style="font-size: 1.6rem; margin-bottom: 8px;">🧭</div>
+            <h3 style="font-size: 1rem; font-weight: 800; color: #111827; margin-bottom: 6px;">Free Student Guidance</h3>
+            <p style="font-size: 0.83rem; color: #4B5563; line-height: 1.55; margin-bottom: 10px;">
+                Connect with verified tutors and get free admission counseling without middlemen or hidden charges.
+            </p>
+            <a href="helps" style="font-size: 0.8rem; font-weight: 700; color: #111827;">Learn How →</a>
+        </div>
+    </div>
+</section>
+
 <!-- ADMISSION COUNSELING & ENQUIRY BOX (Orange, Black, White) -->
 <section id="counseling-box" style="background: #FFFFFF; border: 2px solid var(--orange); border-radius: var(--radius-lg); padding: 32px 20px; margin-bottom: 36px; box-shadow: var(--shadow-md);">
     <div style="max-width: 740px; margin: 0 auto; text-align: center;">

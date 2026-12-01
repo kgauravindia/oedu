@@ -60,10 +60,11 @@
     # Clean URL for Contact: /contact
     RewriteRule ^contact/?$ contact.php [L,QSA]
 
-    # Clean URL for other top-level pages without .php
+    # Clean URL for all pages without .php (top-level and nested)
+    RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{DOCUMENT_ROOT}/$1.php -f [OR]
     RewriteCond %{REQUEST_FILENAME}.php -f
-    RewriteRule ^([a-zA-Z0-9_-]+)/?$ $1.php [L,QSA]
+    RewriteRule ^(.+?)/?$ $1.php [L,QSA]
 
     # XML Sitemap routes
     RewriteRule ^sitemap\.xml$ sitemap.php [L,QSA]
