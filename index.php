@@ -67,8 +67,11 @@ if ($selectedDistrict) {
 }
 
 if ($searchKeyword) {
-    $sql .= " AND (name LIKE :q OR state LIKE :q OR district LIKE :q OR aishe_code LIKE :q)";
-    $params[':q'] = "%{$searchKeyword}%";
+    $sql .= " AND (name LIKE :q1 OR state LIKE :q2 OR district LIKE :q3 OR aishe_code LIKE :q4)";
+    $params[':q1'] = "%{$searchKeyword}%";
+    $params[':q2'] = "%{$searchKeyword}%";
+    $params[':q3'] = "%{$searchKeyword}%";
+    $params[':q4'] = "%{$searchKeyword}%";
 }
 
 $sql .= " ORDER BY state ASC, name ASC LIMIT 12";

@@ -54,8 +54,12 @@ if ($selectedUnivAishe) {
 }
 
 if ($search) {
-    $where[] = "(name LIKE :q OR aishe_code LIKE :q OR university_name LIKE :q OR district LIKE :q OR state LIKE :q)";
-    $params[':q'] = "%{$search}%";
+    $where[] = "(name LIKE :q1 OR aishe_code LIKE :q2 OR university_name LIKE :q3 OR district LIKE :q4 OR state LIKE :q5)";
+    $params[':q1'] = "%{$search}%";
+    $params[':q2'] = "%{$search}%";
+    $params[':q3'] = "%{$search}%";
+    $params[':q4'] = "%{$search}%";
+    $params[':q5'] = "%{$search}%";
 }
 
 $whereSql = implode(' AND ', $where);

@@ -74,8 +74,11 @@ try {
     }
 
     if ($search) {
-        $where[] = "(name LIKE :q OR affiliating_university LIKE :q OR state LIKE :q OR course_name LIKE :q)";
-        $params[':q'] = "%{$search}%";
+        $where[] = "(name LIKE :q1 OR affiliating_university LIKE :q2 OR state LIKE :q3 OR course_name LIKE :q4)";
+        $params[':q1'] = "%{$search}%";
+        $params[':q2'] = "%{$search}%";
+        $params[':q3'] = "%{$search}%";
+        $params[':q4'] = "%{$search}%";
     }
 
     $whereSql = implode(' AND ', $where);

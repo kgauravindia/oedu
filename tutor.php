@@ -14,8 +14,11 @@ if ($selectedState) {
     $params[':state'] = "%{$selectedState}%";
 }
 if ($search) {
-    $sql .= " AND (name LIKE :q OR headline LIKE :q OR city LIKE :q OR district LIKE :q)";
-    $params[':q'] = "%{$search}%";
+    $sql .= " AND (name LIKE :q1 OR headline LIKE :q2 OR city LIKE :q3 OR district LIKE :q4)";
+    $params[':q1'] = "%{$search}%";
+    $params[':q2'] = "%{$search}%";
+    $params[':q3'] = "%{$search}%";
+    $params[':q4'] = "%{$search}%";
 }
 
 $sql .= " ORDER BY verification_status = 'verified' DESC, rating DESC";

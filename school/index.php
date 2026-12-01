@@ -44,8 +44,13 @@ if ($selectedStatus) {
 }
 
 if ($search) {
-    $where[] = "(name LIKE :q OR affiliation_no LIKE :q OR school_code LIKE :q OR udise_code LIKE :q OR district LIKE :q OR head_name LIKE :q)";
-    $params[':q'] = "%{$search}%";
+    $where[] = "(name LIKE :q1 OR affiliation_no LIKE :q2 OR school_code LIKE :q3 OR udise_code LIKE :q4 OR district LIKE :q5 OR head_name LIKE :q6)";
+    $params[':q1'] = "%{$search}%";
+    $params[':q2'] = "%{$search}%";
+    $params[':q3'] = "%{$search}%";
+    $params[':q4'] = "%{$search}%";
+    $params[':q5'] = "%{$search}%";
+    $params[':q6'] = "%{$search}%";
 }
 
 $whereSql = implode(' AND ', $where);
