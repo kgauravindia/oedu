@@ -1,0 +1,10 @@
+# Prevent PHP script execution or direct access to PHP files inside assets/
+<FilesMatch "\.(php|php5|php7|php8|phtml|phar)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>

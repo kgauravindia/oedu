@@ -328,7 +328,7 @@ require_once __DIR__ . '/includes/header.php';
         </div>
 
         <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-color); padding-top: 16px; font-size: 0.85rem; color: var(--slate-muted);">
-            <span>👁️ <?= number_format((int) $resource['views_count']) ?> Total Reads</span>
+            <span>Subject: <strong><?= htmlspecialchars($resource['subject_name'] ?? 'General') ?></strong></span>
             <span>Language: <strong><?= strtoupper($resource['language']) ?></strong></span>
         </div>
     </article>
@@ -353,7 +353,7 @@ require_once __DIR__ . '/includes/header.php';
                         <a href="resource-detail.php?slug=<?= urlencode($rel['slug']) ?>" style="font-size: 0.88rem; font-weight: 600; color: var(--charcoal); display: block; line-height: 1.4;">
                             <?= htmlspecialchars($rel['title']) ?>
                         </a>
-                        <span style="font-size: 0.75rem; color: var(--slate-muted);"><?= htmlspecialchars($rel['class_number']) ?> • 👁️ <?= number_format((int) $rel['views_count']) ?></span>
+                        <span style="font-size: 0.75rem; color: var(--slate-muted);"><?= htmlspecialchars($rel['class_number']) ?></span>
                     </div>
                 <?php endforeach; ?>
             </div>

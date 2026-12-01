@@ -54,3 +54,7 @@ _ide_helper.php
 # 7. OS Metadata
 .DS_Store
 Thumbs.db
+
+# 8. Generated XML Sitemaps
+sitemap.xml
+sitemap-*.xml

@@ -170,7 +170,7 @@ require_once __DIR__ . '/includes/header.php';
 
                 <div style="border-top: 1px solid #F1F5F9; padding-top: 12px; display: flex; justify-content: space-between; align-items: center;">
                     <span style="font-size: 0.78rem; color: var(--slate-muted);">
-                        <?= strtoupper($res['language']) ?> • 👁️ <?= number_format((int) $res['views_count']) ?>
+                        <?= strtoupper($res['language']) ?>
                     </span>
                     <a href="resource-detail.php?slug=<?= urlencode($res['slug']) ?>" class="btn btn-primary" style="padding: 6px 14px; font-size: 0.8rem;">
                         Read Now →
