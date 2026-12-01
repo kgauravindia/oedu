@@ -1296,15 +1296,20 @@ $catalog = [
         'title' => 'NCERT Class 1 English: Mridang (मृदंग)',
         'title_hi' => 'एनसीईआरटी कक्षा 1 अंग्रेजी मृदंग',
         'slug' => 'ncert-class-1-english-mridang',
-        'code' => 'aeen1',
-        'portal' => 'https://ncert.nic.in/textbook.php?aeen1=0-9',
-        'zip' => 'https://ncert.nic.in/textbook/pdf/aeen1dd.zip',
-        'desc' => 'New Class 1 English textbook "Mridang" under NEP 2020 foundation stage curriculum. Focuses on joyful phonetic rhymes, letters, and foundational English reading.',
+        'code' => 'aemr1',
+        'portal' => 'https://ncert.nic.in/textbook.php?aemr1=0-9',
+        'zip' => 'https://ncert.nic.in/textbook/pdf/aemr1dd.zip',
+        'desc' => 'New Class 1 English textbook "Mridang" under NEP 2020 foundation stage curriculum. Covers Unit 1 (My Family and Me), Unit 2 (Life Around Us), Unit 3 (Food), and Unit 4 (Seasons) with joyful phonetic rhymes, stories, and foundational English reading.',
         'chapters' => [
-            ['no' => 1, 'title' => 'My Family and Me', 'pdf' => 'https://ncert.nic.in/textbook/pdf/aeen101.pdf', 'read' => 'https://ncert.nic.in/textbook.php?aeen1=1-9'],
-            ['no' => 2, 'title' => 'Life Around Us', 'pdf' => 'https://ncert.nic.in/textbook/pdf/aeen102.pdf', 'read' => 'https://ncert.nic.in/textbook.php?aeen1=2-9'],
-            ['no' => 3, 'title' => 'Food and Nutrition', 'pdf' => 'https://ncert.nic.in/textbook/pdf/aeen103.pdf', 'read' => 'https://ncert.nic.in/textbook.php?aeen1=3-9'],
-            ['no' => 4, 'title' => 'Seasons and Weather', 'pdf' => 'https://ncert.nic.in/textbook/pdf/aeen104.pdf', 'read' => 'https://ncert.nic.in/textbook.php?aeen1=4-9'],
+            ['no' => 1, 'title' => 'Unit 1: My Family and Me — Two Little Hands', 'pdf' => 'https://ncert.nic.in/textbook/pdf/aemr101.pdf', 'read' => 'https://ncert.nic.in/textbook.php?aemr1=1-9'],
+            ['no' => 2, 'title' => 'Unit 1: Greetings (Let us read)', 'pdf' => 'https://ncert.nic.in/textbook/pdf/aemr102.pdf', 'read' => 'https://ncert.nic.in/textbook.php?aemr1=2-9'],
+            ['no' => 3, 'title' => 'Unit 2: Life Around Us — Picture Time', 'pdf' => 'https://ncert.nic.in/textbook/pdf/aemr103.pdf', 'read' => 'https://ncert.nic.in/textbook.php?aemr1=3-9'],
+            ['no' => 4, 'title' => 'Unit 2: The Cap-seller and the Monkeys', 'pdf' => 'https://ncert.nic.in/textbook/pdf/aemr104.pdf', 'read' => 'https://ncert.nic.in/textbook.php?aemr1=4-9'],
+            ['no' => 5, 'title' => 'Unit 2: A Farm', 'pdf' => 'https://ncert.nic.in/textbook/pdf/aemr105.pdf', 'read' => 'https://ncert.nic.in/textbook.php?aemr1=5-9'],
+            ['no' => 6, 'title' => 'Unit 3: Food — Fun with Pictures', 'pdf' => 'https://ncert.nic.in/textbook/pdf/aemr106.pdf', 'read' => 'https://ncert.nic.in/textbook.php?aemr1=6-9'],
+            ['no' => 7, 'title' => 'Unit 3: The Food We Eat', 'pdf' => 'https://ncert.nic.in/textbook/pdf/aemr107.pdf', 'read' => 'https://ncert.nic.in/textbook.php?aemr1=7-9'],
+            ['no' => 8, 'title' => 'Unit 4: Seasons — The Four Seasons', 'pdf' => 'https://ncert.nic.in/textbook/pdf/aemr108.pdf', 'read' => 'https://ncert.nic.in/textbook.php?aemr1=8-9'],
+            ['no' => 9, 'title' => 'Unit 4: Anandi\'s Rainbow', 'pdf' => 'https://ncert.nic.in/textbook/pdf/aemr109.pdf', 'read' => 'https://ncert.nic.in/textbook.php?aemr1=9-9'],
         ]
     ]
 ];
