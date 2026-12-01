@@ -132,6 +132,77 @@
         </a>
     </nav>
 
+    <!-- First-Visit Independent Platform Disclaimer Modal -->
+    <div id="oeduFirstVisitModal" role="dialog" aria-modal="true" aria-labelledby="oeduDisclaimerTitle" style="display: none; position: fixed; inset: 0; z-index: 99999; background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(4px); align-items: center; justify-content: center; padding: 16px;">
+        <div style="background: #FFFFFF; max-width: 500px; width: 100%; border-radius: 14px; border: 2px solid #111827; box-shadow: 0 24px 48px rgba(0,0,0,0.28); overflow: hidden; animation: oeduModalFadeIn 0.25s ease-out;">
+            <div style="background: #111827; color: #FFFFFF; padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 3px solid var(--orange, #F97316);">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span style="font-size: 1.25rem;">ℹ️</span>
+                    <h3 id="oeduDisclaimerTitle" style="margin: 0; font-size: 1.05rem; font-weight: 800; color: #FFFFFF;">
+                        Important Public Notice &amp; Disclaimer
+                    </h3>
+                </div>
+                <button type="button" id="oeduDisclaimerCloseX" aria-label="Close disclaimer" style="background: transparent; border: none; color: #9CA3AF; font-size: 1.35rem; line-height: 1; cursor: pointer; padding: 2px 6px;">&times;</button>
+            </div>
+            <div style="padding: 22px 22px 18px;">
+                <p style="font-size: 0.95rem; color: #1F2937; line-height: 1.65; margin: 0 0 14px; font-weight: 500;">
+                    This platform is <strong>not related to Central or State or UT Government</strong> and is <strong>not associated with any government department</strong>.
+                </p>
+                <p style="font-size: 0.9rem; color: #4B5563; line-height: 1.6; margin: 0 0 18px;">
+                    Its data is collected from open data sources, visiting offices / official websites, and other authentic sources for public educational reference.
+                </p>
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-top: 1px solid #E5E7EB; padding-top: 14px;">
+                    <a href="disclaimer.php" style="font-size: 0.82rem; font-weight: 700; color: var(--orange-dark, #EA580C); text-decoration: none;">
+                        Read Full Disclaimer →
+                    </a>
+                    <button type="button" id="oeduDisclaimerAcceptBtn" class="btn btn-primary" style="padding: 9px 20px; font-size: 0.88rem; font-weight: 700; border-radius: 8px; cursor: pointer;">
+                        I Understand &amp; Continue
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <style>
+        @keyframes oeduModalFadeIn {
+            from { opacity: 0; transform: translateY(10px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+    </style>
+    <script>
+        (function () {
+            var STORAGE_KEY = 'oedu_disclaimer_accepted_v1';
+            var modal = document.getElementById('oeduFirstVisitModal');
+            if (!modal) return;
+
+            var accepted = false;
+            try {
+                accepted = localStorage.getItem(STORAGE_KEY) === '1';
+            } catch (e) {}
+
+            if (!accepted) {
+                modal.style.display = 'flex';
+            }
+
+            function closeDisclaimerModal() {
+                modal.style.display = 'none';
+                try {
+                    localStorage.setItem(STORAGE_KEY, '1');
+                } catch (e) {}
+            }
+
+            var acceptBtn = document.getElementById('oeduDisclaimerAcceptBtn');
+            var closeX = document.getElementById('oeduDisclaimerCloseX');
+            if (acceptBtn) acceptBtn.addEventListener('click', closeDisclaimerModal);
+            if (closeX) closeX.addEventListener('click', closeDisclaimerModal);
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && modal.style.display === 'flex') {
+                    closeDisclaimerModal();
+                }
+            });
+        })();
+    </script>
+
     <!-- Pure Vanilla JS -->
     <script src="assets/js/main.js"></script>
 </body>

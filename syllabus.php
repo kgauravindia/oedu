@@ -250,7 +250,7 @@ $curriculumData = [
         'stream' => 'All Streams (Central & State Universities)',
         'academic_year' => '2026–2027',
         'scheme' => 'Computer Based Test (CBT) • Hybrid Mode • MCQs',
-        'official_url' => 'https://cuetug.ntaonline.in',
+        'official_url' => 'https://cuet.nta.nic.in',
         'summary' => 'Mandatory national entrance for undergraduate admissions to all 45+ Central Universities (DU, BHU, JNU, Jamia, AMU) and 250+ participating State and Private Universities. Based entirely on NCERT Class 12 syllabus across 29 domain subjects + Language + General Test.',
         'units' => [
             ['name' => 'Section IA & IB: 33 Languages (Reading Comprehension, Vocabulary, Synonyms/Antonyms)', 'marks' => '50 Qs (Attempt 40)'],
@@ -288,7 +288,7 @@ $curriculumData = [
         'stream' => 'Medical & Allied Health (MBBS, BDS, BAMS, BHMS, Nursing)',
         'academic_year' => '2026–2027',
         'scheme' => '720 Marks • Pen & Paper (OMR) • 180 Questions (out of 200)',
-        'official_url' => 'https://exams.nta.ac.in/NEET/',
+        'official_url' => 'https://neet.nta.nic.in',
         'summary' => 'Single nationwide entrance examination for all medical admissions across India including AIIMS New Delhi, JIPMER, Central Universities, State Government Medical Colleges, and Armed Forces Medical College (AFMC). Core subjects: Physics, Chemistry, and Biology (Botany & Zoology).',
         'units' => [
             ['name' => 'Physics: Class 11 & Class 12 Core NMC Medical Physics Syllabus', 'marks' => '180 Marks (45 Qs)'],

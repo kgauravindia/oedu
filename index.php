@@ -392,11 +392,8 @@ require_once __DIR__ . '/includes/header.php';
 
             <div style="grid-column: 1 / -1; margin-top: 6px;">
                 <button type="submit" class="btn btn-primary" style="width: 100%; height: 46px; font-size: 0.95rem; border-radius: 6px;">
-                    Submit for Instant Counseling & DLT OTP →
+                    Submit
                 </button>
-                <div style="font-size: 0.72rem; color: #6B7280; text-align: center; margin-top: 8px;">
-                    🔒 Free Student Welfare Initiative • Verified DLT Sender: <strong>OEDUIN</strong> • Template: 1277179178303893981
-                </div>
             </div>
         </form>
     </div>
