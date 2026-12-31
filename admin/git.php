@@ -36,7 +36,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif ($action === 'fetch') {
         $res = runGitCommand('git fetch origin', $repoDir, $token);
         $cmdOutput = "$ git fetch origin\n" . ($res['output'] ?: 'Repository fetched successfully. No new updates found.');
-        $msg = ($res['code'] === 0) ? "Git fetch completed. Remote references are up to date." : "Git fetch failed. Check credentials or console output.";
+        if ($res['code'] !== 0) {
+            // Fallback: retry public HTTPS fetch without token (handles expired tokens or SSH remotes without keys)
+            $fallbackRes = runGitCommand('git fetch https://github.com/kgauravindia/oedu.git +refs/heads/*:refs/remotes/origin/*', $repoDir, null);
+            if ($fallbackRes['code'] === 0) {
+                $res = $fallbackRes;
+                $cmdOutput .= "\n\n$ git fetch https://github.com/kgauravindia/oedu.git\n" . ($fallbackRes['output'] ?: 'Repository fetched via HTTPS fallback.');
+            } else {
+                $cmdOutput .= "\n\n$ git fetch https://github.com/kgauravindia/oedu.git\n" . $fallbackRes['output'];
+            }
+        }
+        $msg = ($res['code'] === 0)
+            ? "Git fetch completed. Remote references are up to date."
+            : "Git fetch failed: " . trim(strtok($res['output'] ?: 'Check credentials or console output.', "\n"));
         $msgType = ($res['code'] === 0) ? 'success' : 'danger';
 
     } elseif ($action === 'update' || $action === 'pull') {
