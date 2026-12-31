@@ -2,18 +2,16 @@
 // includes/captcha.php — Lightweight Session Math CAPTCHA for Enquiry & Contact Forms
 
 /**
- * Ensure an active session and return the current math CAPTCHA question string.
+ * Ensure an active session and generate a fresh random math CAPTCHA question on each page load.
  */
 function getEnquiryCaptchaQuestion(): string {
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
-    if (empty($_SESSION['oedu_captcha_q']) || !isset($_SESSION['oedu_captcha_ans'])) {
-        $a = random_int(1, 9);
-        $b = random_int(1, 9);
-        $_SESSION['oedu_captcha_q'] = "{$a} + {$b}";
-        $_SESSION['oedu_captcha_ans'] = $a + $b;
-    }
+    $a = random_int(1, 9);
+    $b = random_int(1, 9);
+    $_SESSION['oedu_captcha_q'] = "{$a} + {$b}";
+    $_SESSION['oedu_captcha_ans'] = $a + $b;
     return (string)$_SESSION['oedu_captcha_q'];
 }
 
