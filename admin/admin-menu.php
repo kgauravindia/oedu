@@ -83,6 +83,12 @@ if (isset($pdo)) {
             <span>Curriculum &amp; Syllabus</span>
         </a>
 
+        <a href="ncert.php" class="nav-link-custom <?= $currentPage === 'ncert.php' ? 'active' : '' ?>">
+            <i class="fas fa-book" style="color: #F97316;"></i>
+            <span>NCERT Books</span>
+            <span class="badge bg-secondary rounded-pill">75</span>
+        </a>
+
         <div class="nav-section-title">Admissions & Leads</div>
         <a href="students.php" class="nav-link-custom <?= $currentPage === 'students.php' ? 'active' : '' ?>">
             <i class="fas fa-user-graduate text-warning"></i>
