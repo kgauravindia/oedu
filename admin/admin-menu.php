@@ -121,6 +121,11 @@ if (isset($pdo)) {
             <span>Git &amp; Version Updates</span>
         </a>
 
+        <a href="extra-files.php" class="nav-link-custom <?= $currentPage === 'extra-files.php' ? 'active' : '' ?>">
+            <i class="fas fa-shield-alt text-danger"></i>
+            <span>Extra / Untracked Files</span>
+        </a>
+
         <a href="sitemap.php" class="nav-link-custom <?= $currentPage === 'sitemap.php' ? 'active' : '' ?>">
             <i class="fas fa-sitemap text-warning"></i>
             <span>XML Sitemaps</span>
