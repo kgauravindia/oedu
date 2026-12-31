@@ -131,6 +131,11 @@ if (isset($pdo)) {
             <span>XML Sitemaps</span>
         </a>
 
+        <a href="sms-templates.php" class="nav-link-custom <?= $currentPage === 'sms-templates.php' ? 'active' : '' ?>">
+            <i class="fas fa-sms text-info"></i>
+            <span>SMS Templates</span>
+        </a>
+
         <a href="settings.php" class="nav-link-custom <?= $currentPage === 'settings.php' ? 'active' : '' ?>">
             <i class="fas fa-sliders-h text-info"></i>
             <span>Portal Settings</span>

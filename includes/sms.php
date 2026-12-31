@@ -16,10 +16,47 @@ if (!defined('SMS_PROFILE_TEMPLATE_ID')) {
 }
 
 /**
+ * Fetch a DLT template row from `sms_templates` if available, else return null.
+ */
+function getOeduDbSmsTemplate(string $templateKey): ?array {
+    global $pdo;
+    if (!isset($pdo) || !($pdo instanceof PDO)) {
+        return null;
+    }
+    try {
+        $stmt = $pdo->prepare("SELECT * FROM sms_templates WHERE template_key = :k AND is_active = 1 LIMIT 1");
+        $stmt->execute([':k' => $templateKey]);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+        return $row ?: null;
+    } catch (Throwable $e) {
+        return null;
+    }
+}
+
+/**
+ * Replace sequential {#alphanumeric#} DLT placeholders with sanitized values.
+ */
+function renderOeduDltTemplate(string $templateBody, array $vars): string {
+    $result = $templateBody;
+    foreach ($vars as $val) {
+        $cleanVal = preg_replace('/[^a-zA-Z0-9 .:\/\-]/', '', (string)$val);
+        $pos = strpos($result, '{#alphanumeric#}');
+        if ($pos !== false) {
+            $result = substr_replace($result, $cleanVal, $pos, strlen('{#alphanumeric#}'));
+        }
+    }
+    return $result;
+}
+
+/**
  * Format DLT approved OTP message for OEDUIN (Template: 1277179178303893981)
  */
 function formatOeduOtpMessage(string $recipientName, string $otp): string {
     $cleanName = preg_replace('/[^a-zA-Z0-9 ]/', '', $recipientName) ?: 'Student';
+    $tpl = getOeduDbSmsTemplate('otp');
+    if ($tpl && !empty($tpl['body'])) {
+        return renderOeduDltTemplate($tpl['body'], [$cleanName, $otp]);
+    }
     return "Dear {$cleanName}, \n Your OTP / EVC / Password is {$otp} \n \n Regards\n OEDUIN\n OfferPlant";
 }
 
@@ -29,6 +66,10 @@ function formatOeduOtpMessage(string $recipientName, string $otp): string {
 function formatOeduProfileMessage(string $recipientName, string $status): string {
     $cleanName = preg_replace('/[^a-zA-Z0-9 ]/', '', $recipientName) ?: 'Student';
     $cleanStatus = preg_replace('/[^a-zA-Z0-9 ]/', '', $status) ?: 'Created';
+    $tpl = getOeduDbSmsTemplate('profile');
+    if ($tpl && !empty($tpl['body'])) {
+        return renderOeduDltTemplate($tpl['body'], [$cleanName, $cleanStatus]);
+    }
     return "Dear {$cleanName},\nYour profile is {$cleanStatus} \nVisit https://oedu.in\n\nRegards\nOEDUIN\nOfferPlant";
 }
 
