@@ -1191,9 +1191,10 @@ switch ($action) {
                 $validIndianPhone = function_exists('normalizeIndianMobile') ? normalizeIndianMobile($senderPhone) : null;
                 if ($validIndianPhone !== null && function_exists('sendOeduProfileSms')) {
                     try {
+                        $targetLabel = ucfirst($targetType);
                         $smsStatus = ($targetId > 1 || $targetType !== 'institution')
-                            ? "Inq {$insertedId} {$targetType} {$targetId}"
-                            : "Inq no {$insertedId}";
+                            ? "ACTIVE, INQ - {$insertedId} for {$targetLabel} {$targetId}"
+                            : "ACTIVE, INQ - {$insertedId}";
                         sendOeduProfileSms($validIndianPhone, $senderName, $smsStatus);
                         $smsDispatched = true;
                     } catch (Throwable) {

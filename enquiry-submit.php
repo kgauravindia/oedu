@@ -151,9 +151,10 @@ try {
     $enquiryId = (int)$pdo->lastInsertId();
 
     // 5. Send Enquiry Confirmation via OEDUIN Profile Template 1277179424892647135 (no OTP)
+    $targetLabel = ucfirst($targetType);
     $smsStatus = ($targetId > 1 || $targetType !== 'institution')
-        ? "Inq {$enquiryId} {$targetType} {$targetId}"
-        : "Inq no {$enquiryId}";
+        ? "ACTIVE, INQ - {$enquiryId} for {$targetLabel} {$targetId}"
+        : "ACTIVE, INQ - {$enquiryId}";
     sendOeduProfileSms($senderPhone, $senderName, $smsStatus);
 
     redirectWithParam($redirectUrl, 'success', "Your enquiry (Inq no {$enquiryId}) has been submitted! Confirmation has been sent via SMS.");

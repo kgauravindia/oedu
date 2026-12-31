@@ -39,7 +39,7 @@ function getOeduDbSmsTemplate(string $templateKey): ?array {
 function renderOeduDltTemplate(string $templateBody, array $vars): string {
     $result = $templateBody;
     foreach ($vars as $val) {
-        $cleanVal = preg_replace('/[^a-zA-Z0-9 .:\/\-]/', '', (string)$val);
+        $cleanVal = preg_replace('/[^a-zA-Z0-9 .,:\/\-]/', '', (string)$val);
         $pos = strpos($result, '{#alphanumeric#}');
         if ($pos !== false) {
             $result = substr_replace($result, $cleanVal, $pos, strlen('{#alphanumeric#}'));
@@ -65,7 +65,7 @@ function formatOeduOtpMessage(string $recipientName, string $otp): string {
  */
 function formatOeduProfileMessage(string $recipientName, string $status): string {
     $cleanName = preg_replace('/[^a-zA-Z0-9 ]/', '', $recipientName) ?: 'Student';
-    $cleanStatus = preg_replace('/[^a-zA-Z0-9 ]/', '', $status) ?: 'Created';
+    $cleanStatus = preg_replace('/[^a-zA-Z0-9 .,:\/\-]/', '', $status) ?: 'ACTIVE';
     $tpl = getOeduDbSmsTemplate('profile');
     if ($tpl && !empty($tpl['body'])) {
         return renderOeduDltTemplate($tpl['body'], [$cleanName, $cleanStatus]);

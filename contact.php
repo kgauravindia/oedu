@@ -52,7 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $validPhone = function_exists('normalizeIndianMobile') ? normalizeIndianMobile($phone) : null;
             if ($validPhone !== null) {
                 try {
-                    sendOeduProfileSms($validPhone, $name, "Inq no {$enquiryId}");
+                    sendOeduProfileSms($validPhone, $name, "ACTIVE, INQ - {$enquiryId} for Contact");
                 } catch (Throwable $e) {}
             }
 
