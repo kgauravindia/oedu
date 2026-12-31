@@ -318,13 +318,6 @@ require_once __DIR__ . '/includes/header.php';
             <p style="white-space: pre-line; margin-bottom: 20px;">
                 <?= nl2br(htmlspecialchars($resource['content_body'])) ?>
             </p>
-
-            <div style="background: #F8FAFC; border-left: 4px solid var(--secondary); padding: 16px; border-radius: 0 var(--radius-md) var(--radius-md) 0; margin-top: 24px;">
-                <strong style="color: var(--charcoal); font-size: 0.9rem;">💡 Revision Tip for Board & Competitive Exams:</strong>
-                <p style="font-size: 0.85rem; color: var(--slate-body); margin-top: 4px;">
-                    Make sure to thoroughly solve in-text exercise problems and NCERT Exemplar questions after reading this chapter summary. Consistent conceptual practice guarantees 90%+ scores in CBSE and state board exams.
-                </p>
-            </div>
         </div>
 
         <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-color); padding-top: 16px; font-size: 0.85rem; color: var(--slate-muted);">

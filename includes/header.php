@@ -137,8 +137,8 @@ $ogType = $pageOgType ?? 'website';
     <div class="top-utility-bar">
         <div class="utility-container">
             <div class="utility-left">
-                <span class="utility-flag-badge">🇮🇳 Higher &amp; School</span>
-                <span class="utility-tagline-desktop" style="font-family: var(--font-hindi); font-weight: 600; color: #E5E7EB;">विश्वविद्यालय, महाविद्यालय एवं विद्यालय मंच — One Education Platform for Every People</span>
+                <span class="utility-flag-badge">India Education</span>
+                <span class="utility-tagline-desktop" style="font-family: var(--font-hindi); font-weight: 600; color: #E5E7EB;">विश्वविद्यालय, महाविद्यालय एवं विद्यालय मंच — One Education Platform for Everyone</span>
                 <span class="utility-tagline-mobile" style="font-family: var(--font-hindi); font-weight: 600; color: #E5E7EB;">उच्च एवं विद्यालय मंच</span>
             </div>
             

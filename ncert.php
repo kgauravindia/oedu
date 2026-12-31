@@ -173,12 +173,12 @@ require_once __DIR__ . '/includes/header.php';
         
         <div style="position: relative; z-index: 2; max-width: 820px;">
             <div style="display: inline-flex; align-items: center; gap: 8px; background: rgba(255, 107, 0, 0.18); border: 1px solid rgba(255, 107, 0, 0.4); padding: 6px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; color: #FFB37C; margin-bottom: 16px;">
-                <span>🏛️ Official National Educational Council (NCERT) Repository</span>
+                <span>NCERT Official Digital Textbooks</span>
                 <span style="background: #16A34A; color: #FFFFFF; font-size: 0.7rem; padding: 2px 7px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.5px;">2024–2026 NEP Edition</span>
             </div>
 
             <h1 style="font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 800; line-height: 1.25; margin-bottom: 14px; color: #FFFFFF;">
-                📚 NCERT Books PDF Download <span style="color: var(--orange, #FF6B00);">(Class 1 to 12)</span>
+                NCERT Books PDF Download <span style="color: var(--orange, #FF6B00);">(Class 1 to 12)</span>
             </h1>
             
             <p style="font-size: 1.02rem; line-height: 1.65; color: #CBD5E1; margin-bottom: 24px;">
@@ -498,38 +498,37 @@ require_once __DIR__ . '/includes/header.php';
 
     <!-- Rationalized Syllabus & NEP 2020 Guide Section -->
     <div style="background: #FFFFFF; border: 1.5px solid #E2E8F0; border-radius: 16px; padding: 32px; margin-bottom: 40px; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
-        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
-            <span style="font-size: 1.8rem;">💡</span>
+        <div style="margin-bottom: 12px;">
             <h2 style="font-size: 1.45rem; font-weight: 800; color: #0F172A; margin: 0;">
-                Understanding the Rationalized NCERT Syllabus &amp; NEP 2020 Reforms
+                Rationalized NCERT Syllabus &amp; NEP 2020 Updates
             </h2>
         </div>
         <p style="color: #475569; font-size: 0.95rem; line-height: 1.7; margin-bottom: 24px;">
-            In accordance with the National Education Policy (NEP 2020) and the National Curriculum Framework for School Education (NCF-SE), NCERT initiated content rationalization across Classes 1 through 12. The objective is to reduce excessive rote-learning content burden and emphasize analytical thinking, conceptual clarity, and experiential learning.
+            Under the National Education Policy (NEP 2020) and NCF-SE, NCERT rationalized textbook content across Classes 1 through 12 to reduce rote memorization and focus on core concepts and practical understanding.
         </p>
 
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
             <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 20px;">
                 <div style="font-weight: 800; font-size: 1.05rem; color: #0F172A; margin-bottom: 8px;">
-                    ✨ New Textbooks for Class 6
+                    New Textbooks for Class 6
                 </div>
                 <p style="font-size: 0.88rem; color: #475569; line-height: 1.6; margin: 0;">
-                    Complete curriculum overhaul for Middle Stage. New titles include <em>Ganita Prakash</em> (Mathematics), <em>Curiosity</em> (Science), <em>Exploring Society: India and Beyond</em> (Social Science), <em>Poorvi</em> (English), and <em>Malhar</em> (Hindi).
+                    Updated Middle Stage titles include <em>Ganita Prakash</em> (Mathematics), <em>Curiosity</em> (Science), <em>Exploring Society: India and Beyond</em> (Social Science), <em>Poorvi</em> (English), and <em>Malhar</em> (Hindi).
                 </p>
             </div>
 
             <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 20px;">
                 <div style="font-weight: 800; font-size: 1.05rem; color: #0F172A; margin-bottom: 8px;">
-                    🌱 New Foundational Books for Class 3
+                    New Foundational Books for Class 3
                 </div>
                 <p style="font-size: 0.88rem; color: #475569; line-height: 1.6; margin: 0;">
-                    Preparatory Stage introduction featuring <em>Joyful Mathematics</em>, <em>Our Wondrous World</em> (EVS / The World Around Us), <em>Santoor</em> (English), and <em>Veena</em> (Hindi), designed with illustrative story-based pedagogies.
+                    Preparatory Stage titles include <em>Joyful Mathematics</em>, <em>Our Wondrous World</em> (EVS), <em>Santoor</em> (English), and <em>Veena</em> (Hindi).
                 </p>
             </div>
 
             <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 20px;">
                 <div style="font-weight: 800; font-size: 1.05rem; color: #0F172A; margin-bottom: 8px;">
-                    🎯 Board Exams &amp; Entrance Relevance
+                    Board Exams &amp; Entrance Relevance
                 </div>
                 <p style="font-size: 0.88rem; color: #475569; line-height: 1.6; margin: 0;">
                     CBSE Class 10 &amp; 12 Board examinations and national entrance tests (NEET-UG, JEE Main, CUET-UG) strictly adhere to these rationalized NCERT syllabi. Redundant chapters from previous editions are excluded from question papers.

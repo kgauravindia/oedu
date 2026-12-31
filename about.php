@@ -16,10 +16,10 @@ require_once __DIR__ . '/includes/header.php';
         About Online Education
     </h1>
     <div style="font-family: var(--font-hindi); font-size: 1.25rem; color: #FFA35B; font-weight: 600; margin-bottom: 14px;">
-        विद्या ददाति विनयम् — One Education Platform for Every People
+        विद्या ददाति विनयम् — One Education Platform for Everyone
     </div>
     <p style="font-size: 1.05rem; color: #E5E7EB; max-width: 820px; line-height: 1.6; margin-bottom: 24px;">
-        Online Education (<strong style="color: #FFF;">oedu.in</strong>) is India's premier independent public directory and discovery portal for Higher and Secondary Education. We connect over 250 million students, parents, and educators across all 36 States &amp; Union Territories with verified facts on schools, colleges, universities, cutoffs, and curriculums.
+        Online Education (<strong style="color: #FFF;">oedu.in</strong>) is an independent public directory for Higher and School Education in India. We help students, parents, and educators across all 36 States &amp; Union Territories find verified details on schools, colleges, universities, cutoffs, and syllabi.
     </p>
     <div style="display: flex; gap: 12px; flex-wrap: wrap;">
         <a href="mission.php" class="btn btn-primary" style="padding: 10px 22px;">
@@ -38,7 +38,7 @@ require_once __DIR__ . '/includes/header.php';
 <div style="margin-bottom: 48px;">
     <div style="text-align: center; max-width: 700px; margin: 0 auto 28px auto;">
         <h2 style="font-size: 1.6rem; font-weight: 800; color: var(--charcoal); margin-bottom: 6px;">
-            India's Most Comprehensive Educational Repository
+            What Is Listed on Online Education
         </h2>
         <p style="font-size: 0.92rem; color: var(--slate-muted);">
             Real-time, structured access to accredited institutions across every tier of Indian education.
@@ -156,7 +156,7 @@ require_once __DIR__ . '/includes/header.php';
             <li style="display: flex; gap: 12px; font-size: 0.9rem; color: var(--slate-body); line-height: 1.5;">
                 <span style="color: #10B981; font-weight: 800; font-size: 1.1rem;">✓</span>
                 <div>
-                    <strong>Empowering Tier-2, 3 &amp; Rural India:</strong> Equal discoverability for regional government universities, rural polytechnics, and district schools.
+                    <strong>Built for Tier-2, Tier-3 &amp; Rural India:</strong> Equal discoverability for regional government universities, rural polytechnics, and district schools.
                 </div>
             </li>
         </ul>
@@ -170,7 +170,7 @@ require_once __DIR__ . '/includes/header.php';
             Ecosystem Architecture
         </span>
         <h3 style="font-size: 1.6rem; font-weight: 800; color: var(--charcoal); margin-top: 10px; margin-bottom: 8px;">
-            A Multidimensional Education Platform
+            What We Cover
         </h3>
         <p style="font-size: 0.9rem; color: var(--slate-muted);">
             From kindergarten to doctoral research, Online Education maps every transition point in a student's academic path.

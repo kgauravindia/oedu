@@ -19,13 +19,13 @@ $exams = $stmt->fetchAll();
 
 $categories = $pdo->query("SELECT DISTINCT category FROM examination ORDER BY category ASC")->fetchAll(PDO::FETCH_COLUMN);
 
-$pageTitle = 'National Entrance Exams Calendar 2027 — JEE, NEET, CUET, UPSC | Online Education';
+$pageTitle = 'National Entrance Exams Calendar ' . date('Y') . ' — JEE, NEET, CUET, UPSC | Online Education';
 require_once __DIR__ . '/includes/header.php';
 ?>
 
 <div style="margin-bottom: 32px;">
     <h2 style="font-size: 1.8rem; font-weight: 800; color: var(--charcoal); margin-bottom: 6px;">
-        🎯 National Entrance Examination Calendar
+        National Entrance Examination Calendar
     </h2>
     <p style="color: var(--slate-muted); font-size: 0.95rem;">
         Verified schedules, application deadlines, syllabus summaries, and direct links to official examination conducting bodies (NTA, UPSC, CBSE).

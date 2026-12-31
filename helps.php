@@ -10,7 +10,7 @@ require_once __DIR__ . '/includes/header.php';
 <!-- Hero Banner -->
 <div style="background: radial-gradient(circle at 90% 15%, rgba(255, 107, 0, 0.25) 0%, transparent 45%), linear-gradient(135deg, #070A10 0%, #111827 55%, #1F2937 100%); border: 1px solid rgba(255, 107, 0, 0.22); color: #FFFFFF; border-radius: var(--radius-lg); padding: 44px 32px; margin-bottom: 36px; box-shadow: var(--shadow-lg);">
     <div style="display: inline-flex; align-items: center; gap: 8px; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 1.5px; color: #FFA35B; font-weight: 800; margin-bottom: 10px;">
-        <span>🤝</span> Student &amp; Public Welfare Initiative
+        Public Education Initiative
     </div>
     <h1 style="font-size: 2.25rem; font-weight: 800; line-height: 1.25; margin-bottom: 12px;">
         How OEDU Helps People Across India
@@ -19,14 +19,14 @@ require_once __DIR__ . '/includes/header.php';
         Finding reliable, structured information about schools, colleges, textbooks, exams, and scholarships shouldn't be confusing or expensive. <strong style="color: #FFFFFF;">Online Education (oedu.in)</strong> brings verified educational data from across all 36 States &amp; UTs into one free, easy-to-use platform.
     </p>
     <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-        <a href="search.php" class="btn btn-primary" style="padding: 10px 22px;">
+        <a href="search" class="btn btn-primary" style="padding: 10px 22px;">
             Start Exploring Institutions →
         </a>
-        <a href="ncert.php" class="btn btn-outline" style="border-color: rgba(255,255,255,0.4); color: #FFF;">
-            📚 Free NCERT Books (Class 1–12)
+        <a href="ncert" class="btn btn-outline" style="border-color: rgba(255,255,255,0.4); color: #FFF;">
+            Free NCERT Books (Class 1–12)
         </a>
         <a href="index.php#counseling-box" class="btn btn-outline" style="border-color: rgba(255,255,255,0.4); color: #FFF;">
-            🎓 Free Admission Counseling
+            Free Admission Counseling
         </a>
     </div>
 </div>
@@ -44,41 +44,38 @@ require_once __DIR__ . '/includes/header.php';
 
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
         <!-- Card 1: School Students -->
-        <div style="background: #FFFFFF; border: 1.5px solid #E5E7EB; border-top: 4px solid var(--orange); border-radius: var(--radius-md); padding: 24px; box-shadow: 0 2px 6px rgba(0,0,0,0.04);">
-            <div style="font-size: 2rem; margin-bottom: 10px;">📚</div>
-            <h3 style="font-size: 1.15rem; font-weight: 800; color: #111827; margin-bottom: 8px;">
-                1. Free School Books &amp; Syllabi (Class 1–12)
+        <div style="background: #FFFFFF; border: 1.5px solid #E5E7EB; border-left: 4px solid var(--orange); border-radius: var(--radius-md); padding: 24px; box-shadow: 0 2px 6px rgba(0,0,0,0.04);">
+            <h3 style="font-size: 1.1rem; font-weight: 800; color: #111827; margin-bottom: 8px;">
+                Free School Books &amp; Syllabi (Class 1–12)
             </h3>
             <p style="font-size: 0.88rem; color: #4B5563; line-height: 1.6; margin-bottom: 14px;">
-                Students from Class 1 to 12 get instant chapter-wise PDF downloads and online readers for 75+ official NCERT textbooks (including latest NEP 2024–26 editions) along with CBSE and State Board syllabi.
+                Students from Class 1 to 12 get direct chapter-wise PDF downloads and online readers for 75+ official NCERT textbooks along with CBSE and State Board syllabi.
             </p>
             <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                <a href="ncert.php" style="font-size: 0.82rem; font-weight: 700; color: var(--orange-dark);">NCERT Books →</a>
-                <a href="syllabus.php" style="font-size: 0.82rem; font-weight: 700; color: #111827;">Board Syllabi →</a>
+                <a href="ncert" style="font-size: 0.82rem; font-weight: 700; color: var(--orange-dark);">NCERT Books →</a>
+                <a href="syllabus" style="font-size: 0.82rem; font-weight: 700; color: #111827;">Board Syllabi →</a>
             </div>
         </div>
 
         <!-- Card 2: College & University Aspirants -->
-        <div style="background: #FFFFFF; border: 1.5px solid #E5E7EB; border-top: 4px solid #2563EB; border-radius: var(--radius-md); padding: 24px; box-shadow: 0 2px 6px rgba(0,0,0,0.04);">
-            <div style="font-size: 2rem; margin-bottom: 10px;">🏛️</div>
-            <h3 style="font-size: 1.15rem; font-weight: 800; color: #111827; margin-bottom: 8px;">
-                2. Verified College &amp; University Discovery
+        <div style="background: #FFFFFF; border: 1.5px solid #E5E7EB; border-left: 4px solid #2563EB; border-radius: var(--radius-md); padding: 24px; box-shadow: 0 2px 6px rgba(0,0,0,0.04);">
+            <h3 style="font-size: 1.1rem; font-weight: 800; color: #111827; margin-bottom: 8px;">
+                Verified College &amp; University Discovery
             </h3>
             <p style="font-size: 0.88rem; color: #4B5563; line-height: 1.6; margin-bottom: 14px;">
-                Compare 1,505+ Universities, 54,351+ Affiliated Colleges, 17,010+ Standalone Institutes, and 3,100+ BCI Law Colleges filtered by State, District, AISHE code, and affiliation—protecting students from fake institutions.
+                Compare 1,505+ Universities, 54,351+ Affiliated Colleges, 17,010+ Standalone Institutes, and 3,100+ BCI Law Colleges filtered by State, District, AISHE code, and affiliation.
             </p>
             <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                <a href="institution.php" style="font-size: 0.82rem; font-weight: 700; color: #2563EB;">Universities →</a>
-                <a href="college.php" style="font-size: 0.82rem; font-weight: 700; color: #111827;">Colleges →</a>
-                <a href="law-college.php" style="font-size: 0.82rem; font-weight: 700; color: #111827;">Law Colleges →</a>
+                <a href="institution" style="font-size: 0.82rem; font-weight: 700; color: #2563EB;">Universities →</a>
+                <a href="college" style="font-size: 0.82rem; font-weight: 700; color: #111827;">Colleges →</a>
+                <a href="law-college" style="font-size: 0.82rem; font-weight: 700; color: #111827;">Law Colleges →</a>
             </div>
         </div>
 
         <!-- Card 3: Parents & School Admissions -->
-        <div style="background: #FFFFFF; border: 1.5px solid #E5E7EB; border-top: 4px solid #10B981; border-radius: var(--radius-md); padding: 24px; box-shadow: 0 2px 6px rgba(0,0,0,0.04);">
-            <div style="font-size: 2rem; margin-bottom: 10px;">🏫</div>
-            <h3 style="font-size: 1.15rem; font-weight: 800; color: #111827; margin-bottom: 8px;">
-                3. Empowering Parents to Find Verified Schools
+        <div style="background: #FFFFFF; border: 1.5px solid #E5E7EB; border-left: 4px solid #10B981; border-radius: var(--radius-md); padding: 24px; box-shadow: 0 2px 6px rgba(0,0,0,0.04);">
+            <h3 style="font-size: 1.1rem; font-weight: 800; color: #111827; margin-bottom: 8px;">
+                Helping Parents Verify Schools
             </h3>
             <p style="font-size: 0.88rem; color: #4B5563; line-height: 1.6; margin-bottom: 14px;">
                 Parents can search 33,000+ CBSE Schools by district, UDISE code, and affiliation number—making it easy to verify school credentials when relocating or planning admissions.
@@ -87,40 +84,37 @@ require_once __DIR__ . '/includes/header.php';
         </div>
 
         <!-- Card 4: Competitive Exam Aspirants -->
-        <div style="background: #FFFFFF; border: 1.5px solid #E5E7EB; border-top: 4px solid #7C3AED; border-radius: var(--radius-md); padding: 24px; box-shadow: 0 2px 6px rgba(0,0,0,0.04);">
-            <div style="font-size: 2rem; margin-bottom: 10px;">🎯</div>
-            <h3 style="font-size: 1.15rem; font-weight: 800; color: #111827; margin-bottom: 8px;">
-                4. National Exam Dates &amp; Direct Official Links
+        <div style="background: #FFFFFF; border: 1.5px solid #E5E7EB; border-left: 4px solid #7C3AED; border-radius: var(--radius-md); padding: 24px; box-shadow: 0 2px 6px rgba(0,0,0,0.04);">
+            <h3 style="font-size: 1.1rem; font-weight: 800; color: #111827; margin-bottom: 8px;">
+                National Exam Dates &amp; Official Links
             </h3>
             <p style="font-size: 0.88rem; color: #4B5563; line-height: 1.6; margin-bottom: 14px;">
-                Stay ahead of JEE Main, NEET-UG, CUET-UG, and UPSC CSE schedules with eligibility summaries and direct links to official portals (`nta.nic.in`, `upsc.gov.in`)—helping avoid phishing and misleading websites.
+                Stay ahead of JEE Main, NEET-UG, CUET-UG, and UPSC CSE schedules with eligibility summaries and direct links to official portals (<code>nta.nic.in</code>, <code>upsc.gov.in</code>).
             </p>
-            <a href="exam.php" style="font-size: 0.82rem; font-weight: 700; color: #7C3AED;">View Exam Calendar →</a>
+            <a href="exam" style="font-size: 0.82rem; font-weight: 700; color: #7C3AED;">View Exam Calendar →</a>
         </div>
 
         <!-- Card 5: Scholarships & Financial Aid -->
-        <div style="background: #FFFFFF; border: 1.5px solid #E5E7EB; border-top: 4px solid #D97706; border-radius: var(--radius-md); padding: 24px; box-shadow: 0 2px 6px rgba(0,0,0,0.04);">
-            <div style="font-size: 2rem; margin-bottom: 10px;">🎓</div>
-            <h3 style="font-size: 1.15rem; font-weight: 800; color: #111827; margin-bottom: 8px;">
-                5. Scholarship &amp; Financial Aid Awareness
+        <div style="background: #FFFFFF; border: 1.5px solid #E5E7EB; border-left: 4px solid #D97706; border-radius: var(--radius-md); padding: 24px; box-shadow: 0 2px 6px rgba(0,0,0,0.04);">
+            <h3 style="font-size: 1.1rem; font-weight: 800; color: #111827; margin-bottom: 8px;">
+                Scholarship &amp; Financial Aid Awareness
             </h3>
             <p style="font-size: 0.88rem; color: #4B5563; line-height: 1.6; margin-bottom: 14px;">
-                No deserving student should drop out due to lack of awareness. OEDU highlights central, state, merit-cum-means, and National Scholarship Portal (NSP) opportunities in one place.
+                OEDU highlights central, state, merit-cum-means, and National Scholarship Portal (NSP) opportunities in one place so students don't miss financial support.
             </p>
-            <a href="scholarship.php" style="font-size: 0.82rem; font-weight: 700; color: #B45309;">Explore Scholarships →</a>
+            <a href="scholarship" style="font-size: 0.82rem; font-weight: 700; color: #B45309;">Explore Scholarships →</a>
         </div>
 
         <!-- Card 6: Free Guidance & Tutors -->
-        <div style="background: #FFFFFF; border: 1.5px solid #E5E7EB; border-top: 4px solid #111827; border-radius: var(--radius-md); padding: 24px; box-shadow: 0 2px 6px rgba(0,0,0,0.04);">
-            <div style="font-size: 2rem; margin-bottom: 10px;">🧭</div>
-            <h3 style="font-size: 1.15rem; font-weight: 800; color: #111827; margin-bottom: 8px;">
-                6. Free Admission Counseling &amp; Tutor Network
+        <div style="background: #FFFFFF; border: 1.5px solid #E5E7EB; border-left: 4px solid #111827; border-radius: var(--radius-md); padding: 24px; box-shadow: 0 2px 6px rgba(0,0,0,0.04);">
+            <h3 style="font-size: 1.1rem; font-weight: 800; color: #111827; margin-bottom: 8px;">
+                Free Admission Counseling &amp; Tutor Network
             </h3>
             <p style="font-size: 0.88rem; color: #4B5563; line-height: 1.6; margin-bottom: 14px;">
                 Connect with verified educators and submit free admission guidance requests for B.Tech, MBBS, Law, Arts, Commerce, and PhD pathways across India.
             </p>
             <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                <a href="tutor.php" style="font-size: 0.82rem; font-weight: 700; color: #111827;">Find Tutors →</a>
+                <a href="tutor" style="font-size: 0.82rem; font-weight: 700; color: #111827;">Find Tutors →</a>
                 <a href="index.php#counseling-box" style="font-size: 0.82rem; font-weight: 700; color: var(--orange-dark);">Get Counseling →</a>
             </div>
         </div>
