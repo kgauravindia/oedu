@@ -140,7 +140,7 @@ require_once __DIR__ . '/includes/header.php';
         <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow-sm);">
             <h4 style="font-size: 1.15rem; font-weight: 800; color: var(--charcoal); margin-bottom: 4px;">Book Home Tuition / Online Batch</h4>
             <p style="font-size: 0.82rem; color: var(--slate-muted); margin-bottom: 16px;">
-                Send your class requirement directly to <?= htmlspecialchars($educator['name']) ?>. You will receive a verification OTP and callback.
+                Send your class requirement directly to <?= htmlspecialchars($educator['name']) ?>. You will receive an inquiry confirmation and callback.
             </p>
 
             <form action="enquiry-submit.php" method="POST" class="oedu-enquiry-form">

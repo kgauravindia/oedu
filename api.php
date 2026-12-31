@@ -1183,15 +1183,18 @@ switch ($action) {
             ]);
             $insertedId = (int)$pdo->lastInsertId();
 
-            // Attempt DLT OTP SMS dispatch if sms module exists
+            // Dispatch Enquiry Confirmation SMS via OEDUIN Profile Template 1277179424892647135 (Indian mobile only)
             $smsDispatched = false;
             $smsFile = __DIR__ . '/includes/sms.php';
             if (file_exists($smsFile)) {
                 @require_once $smsFile;
-                if (function_exists('sendOeduOtp')) {
-                    $generatedOtp = (string)rand(100000, 999999);
+                $validIndianPhone = function_exists('normalizeIndianMobile') ? normalizeIndianMobile($senderPhone) : null;
+                if ($validIndianPhone !== null && function_exists('sendOeduProfileSms')) {
                     try {
-                        sendOeduOtp($senderPhone, $senderName, $generatedOtp);
+                        $smsStatus = ($targetId > 1 || $targetType !== 'institution')
+                            ? "Inq {$insertedId} {$targetType} {$targetId}"
+                            : "Inq no {$insertedId}";
+                        sendOeduProfileSms($validIndianPhone, $senderName, $smsStatus);
                         $smsDispatched = true;
                     } catch (Throwable) {
                         $smsDispatched = false;
@@ -1201,7 +1204,7 @@ switch ($action) {
 
             jsonResponse([
                 'enquiry_id'     => $insertedId,
-                'otp_dispatched' => $smsDispatched,
+                'sms_dispatched' => $smsDispatched,
                 'status'         => 'submitted',
             ], 201, 'success', 'Admission enquiry successfully submitted. Our academic counselor will connect with you shortly.');
         } catch (Throwable $e) {

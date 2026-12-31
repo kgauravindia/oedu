@@ -336,7 +336,7 @@ require_once __DIR__ . '/includes/header.php';
                 </div>
 
                 <div style="margin-bottom: 12px;">
-                    <label style="font-size: 0.75rem; font-weight: 800; color: #111827; display: block; margin-bottom: 4px;">Mobile Number (OTP Verified) *</label>
+                    <label style="font-size: 0.75rem; font-weight: 800; color: #111827; display: block; margin-bottom: 4px;">Mobile Number *</label>
                     <input type="tel" name="phone" required pattern="[0-9]{10}" placeholder="10-digit mobile number" style="width: 100%; height: 38px; padding: 6px 10px; border: 1.5px solid #CBD5E1; border-radius: 6px; font-size: 0.85rem;">
                 </div>
 

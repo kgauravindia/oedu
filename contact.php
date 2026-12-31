@@ -1,6 +1,7 @@
 <?php
 // contact.php — Official Contact & Helpdesk Portal for Online Education (.php only)
 require_once __DIR__ . '/includes/db.php';
+require_once __DIR__ . '/includes/sms.php';
 
 $successMsg = '';
 $errorMsg = '';
@@ -16,6 +17,7 @@ if (!empty($_GET['error'])) {
 // Handle Direct Contact Form Submission
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $name = trim($_POST['name'] ?? '');
+    $phone = trim($_POST['phone'] ?? '');
     $email = trim($_POST['email'] ?? '');
     $category = trim($_POST['category'] ?? 'General Enquiry');
     $city = trim($_POST['city'] ?? '');
@@ -33,17 +35,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             $stmt = $pdo->prepare("
                 INSERT INTO enquiry (sender_name, sender_phone, sender_email, sender_type, target_type, target_id, message, city_or_pincode, status, created_at, updated_at)
-                VALUES (:name, '', :email, 'student', 'contact_us', 1, :msg, :city, 'new', NOW(), NOW())
+                VALUES (:name, :phone, :email, 'student', 'contact_us', 1, :msg, :city, 'new', NOW(), NOW())
             ");
             $stmt->execute([
                 ':name' => $name,
+                ':phone' => $phone,
                 ':email' => $email,
                 ':msg' => $fullMessage,
                 ':city' => $city,
             ]);
 
-            $referenceId = 'OEDU-' . str_pad((string)$pdo->lastInsertId(), 5, '0', STR_PAD_LEFT);
-            $successMsg = "Thank you, {$name}! Your message has been received with Reference ID #{$referenceId}. Our team will review your enquiry and respond within 24-48 business hours.";
+            $enquiryId = (int)$pdo->lastInsertId();
+            $validPhone = function_exists('normalizeIndianMobile') ? normalizeIndianMobile($phone) : null;
+            if ($validPhone !== null) {
+                try {
+                    sendOeduProfileSms($validPhone, $name, "Inq no {$enquiryId}");
+                } catch (Throwable $e) {}
+            }
+
+            $referenceId = 'OEDU-' . str_pad((string)$enquiryId, 5, '0', STR_PAD_LEFT);
+            $successMsg = "Thank you, {$name}! Your message has been received (Inq no {$enquiryId} / Ref #{$referenceId}). Our team will review your enquiry and respond within 24-48 business hours.";
         } catch (PDOException $e) {
             $errorMsg = 'We could not submit your message at this time. Please try again or email us directly at contact@oedu.in.';
         }
@@ -137,6 +148,22 @@ require_once __DIR__ . '/includes/header.php';
                         onblur="this.style.borderColor='var(--border-color)'; this.style.background='#FAFAFA';"
                     >
                 </div>
+            </div>
+
+            <div style="margin-bottom: 18px;">
+                <label style="font-size: 0.82rem; font-weight: 700; color: var(--charcoal); display: block; margin-bottom: 6px;">
+                    Mobile Number (for SMS Confirmation)
+                </label>
+                <input 
+                    type="tel" 
+                    name="phone" 
+                    placeholder="10-digit Mobile Number" 
+                    pattern="[0-9]{10}"
+                    value="<?= htmlspecialchars($_POST['phone'] ?? '') ?>"
+                    style="width: 100%; padding: 11px 14px; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-family: inherit; font-size: 0.92rem; background: #FAFAFA; transition: border-color 0.2s;"
+                    onfocus="this.style.borderColor='var(--orange)'; this.style.background='#FFF';"
+                    onblur="this.style.borderColor='var(--border-color)'; this.style.background='#FAFAFA';"
+                >
             </div>
 
             <!-- Subject / Query Category & Location 2-col -->

@@ -248,7 +248,7 @@ require_once __DIR__ . '/includes/header.php';
             </div>
 
             <div>
-                <label style="font-size: 0.76rem; font-weight: 800; color: #111827; display: block; margin-bottom: 4px;">Mobile Number (for DLT SMS OTP) *</label>
+                <label style="font-size: 0.76rem; font-weight: 800; color: #111827; display: block; margin-bottom: 4px;">Mobile Number *</label>
                 <input type="tel" name="sender_phone" placeholder="10-digit Mobile" pattern="[0-9]{10}" required style="width: 100%; height: 40px; padding: 8px 12px; border: 1.5px solid #CBD5E1; border-radius: 6px; font-family: inherit; font-size: 0.88rem;">
             </div>
 
@@ -263,11 +263,8 @@ require_once __DIR__ . '/includes/header.php';
             </div>
 
             <button type="submit" class="btn btn-primary" style="height: 44px; font-size: 0.92rem; border-radius: 6px; width: 100%;">
-                Submit Free Enquiry & Receive OTP →
+                Submit Enquiry
             </button>
-            <div style="font-size: 0.7rem; color: #9CA3AF; text-align: center;">
-                SMS verified via DLT Sender ID: <strong>OEDUIN</strong>
-            </div>
         </form>
     </div>
 </div>

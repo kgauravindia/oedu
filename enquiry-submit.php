@@ -117,10 +117,14 @@ if ($senderName === '') {
     redirectWithParam($redirectUrl, 'error', 'Please provide your full name to submit an enquiry.');
 }
 
-$cleanDigits = preg_replace('/[^0-9]/', '', $senderPhone);
-if (strlen($cleanDigits) < 10) {
-    redirectWithParam($redirectUrl, 'error', 'Please provide a valid 10-digit mobile number for verification.');
+$validIndianPhone = function_exists('normalizeIndianMobile')
+    ? normalizeIndianMobile($senderPhone)
+    : (preg_match('/^[6-9][0-9]{9}$/', preg_replace('/[^0-9]/', '', $senderPhone)) ? preg_replace('/[^0-9]/', '', $senderPhone) : null);
+
+if ($validIndianPhone === null) {
+    redirectWithParam($redirectUrl, 'error', 'Please provide a valid 10-digit Indian mobile number (starting with 6, 7, 8, or 9).');
 }
+$senderPhone = $validIndianPhone;
 
 // 4. Save to Database
 try {
@@ -139,11 +143,15 @@ try {
         ':city' => $cityOrPincode,
     ]);
 
-    // 5. Generate and send DLT OTP via OEDUIN Template 1277179178303893981
-    $generatedOtp = (string) rand(100000, 999999);
-    sendOeduOtp($senderPhone, $senderName, $generatedOtp);
+    $enquiryId = (int)$pdo->lastInsertId();
 
-    redirectWithParam($redirectUrl, 'success', 'Your admission enquiry has been successfully submitted! A verification code has been dispatched via OEDUIN SMS.');
+    // 5. Send Enquiry Confirmation via OEDUIN Profile Template 1277179424892647135 (no OTP)
+    $smsStatus = ($targetId > 1 || $targetType !== 'institution')
+        ? "Inq {$enquiryId} {$targetType} {$targetId}"
+        : "Inq no {$enquiryId}";
+    sendOeduProfileSms($senderPhone, $senderName, $smsStatus);
+
+    redirectWithParam($redirectUrl, 'success', "Your enquiry (Inq no {$enquiryId}) has been submitted! Confirmation has been sent via SMS.");
 } catch (PDOException $e) {
     redirectWithParam($redirectUrl, 'error', 'Database Error saving enquiry: ' . $e->getMessage());
 }

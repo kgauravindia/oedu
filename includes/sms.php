@@ -74,12 +74,29 @@ function formatOeduProfileMessage(string $recipientName, string $status): string
 }
 
 /**
+ * Normalize and validate an Indian 10-digit mobile number (starts with 6-9).
+ * Returns the 10-digit number if valid, or null if invalid.
+ */
+function normalizeIndianMobile(string $phone): ?string {
+    $digits = preg_replace('/[^0-9]/', '', $phone);
+    if (strlen($digits) === 12 && str_starts_with($digits, '91')) {
+        $digits = substr($digits, 2);
+    } elseif (strlen($digits) === 11 && str_starts_with($digits, '0')) {
+        $digits = substr($digits, 1);
+    }
+    return preg_match('/^[6-9][0-9]{9}$/', $digits) ? $digits : null;
+}
+
+/**
  * Dispatch a formatted DLT SMS via morg.in / OfferPlant Gateway.
  */
 function dispatchOeduSms(string $phone, string $message, string $logLabel, array $extra = []): array {
-    $cleanPhone = preg_replace('/[^0-9]/', '', $phone);
-    if (strlen($cleanPhone) === 12 && substr($cleanPhone, 0, 2) === '91') {
-        $cleanPhone = substr($cleanPhone, 2);
+    $cleanPhone = normalizeIndianMobile($phone);
+    if ($cleanPhone === null) {
+        return array_merge([
+            'status' => 'error',
+            'msg'    => 'Invalid Indian mobile number (must be 10 digits starting with 6-9).'
+        ], $extra);
     }
 
     $payload = [
