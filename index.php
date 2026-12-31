@@ -438,6 +438,10 @@ require_once __DIR__ . '/includes/header.php';
                 </select>
             </div>
 
+            <div style="grid-column: 1 / -1;">
+                <?php require_once __DIR__ . '/includes/captcha.php'; echo renderEnquiryCaptchaField(); ?>
+            </div>
+
             <div style="grid-column: 1 / -1; margin-top: 6px;">
                 <button type="submit" class="btn btn-primary" style="width: 100%; height: 46px; font-size: 0.95rem; border-radius: 6px;">
                     Submit

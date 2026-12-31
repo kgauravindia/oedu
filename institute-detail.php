@@ -300,13 +300,17 @@ require_once __DIR__ . '/includes/header.php';
                     <textarea name="message" rows="3" required placeholder="e.g. Diploma in Engineering / GNM Nursing / B.Ed admission cutoffs and fees..." style="width: 100%; padding: 8px 10px; border: 1.5px solid #CBD5E1; border-radius: 6px; font-size: 0.85rem; font-family: inherit; resize: vertical;"></textarea>
                 </div>
 
+                <div style="margin-bottom: 12px;">
+                    <?php require_once __DIR__ . '/includes/captcha.php'; echo renderEnquiryCaptchaField(); ?>
+                </div>
+
                 <button type="submit" class="btn btn-primary" style="width: 100%; height: 42px; font-size: 0.9rem; font-weight: 800; border-radius: 6px;">
                     Submit Institute Inquiry 🚀
                 </button>
             </form>
 
             <div style="font-size: 0.72rem; color: #9CA3AF; text-align: center; margin-top: 12px;">
-                🔒 100% Free & Confidential Official Counseling Support
+                🔒 100% Free & Confidential for Counseling Support
             </div>
         </div>
     </div>

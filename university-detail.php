@@ -262,6 +262,8 @@ require_once __DIR__ . '/includes/header.php';
                 </select>
             </div>
 
+            <?php require_once __DIR__ . '/includes/captcha.php'; echo renderEnquiryCaptchaField(); ?>
+
             <button type="submit" class="btn btn-primary" style="height: 44px; font-size: 0.92rem; border-radius: 6px; width: 100%;">
                 Submit Enquiry
             </button>

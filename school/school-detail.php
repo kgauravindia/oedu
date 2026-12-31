@@ -362,6 +362,8 @@ require_once dirname(__DIR__) . '/includes/header.php';
                     <textarea name="message" rows="2" placeholder="Fee structure, bus transport, admission date..." style="width: 100%; padding: 9px 12px; border: 1.5px solid #CBD5E1; border-radius: 6px; font-family: inherit; font-size: 0.88rem;"></textarea>
                 </div>
 
+                <?php require_once dirname(__DIR__) . '/includes/captcha.php'; echo renderEnquiryCaptchaField(); ?>
+
                 <button type="submit" class="btn btn-primary" style="padding: 11px; font-size: 0.92rem; width: 100%; margin-top: 4px;">
                     Submit Inquiry via SMS →
                 </button>

@@ -2,6 +2,7 @@
 // enquiry-submit.php — Form submission & DLT OTP trigger (.php only)
 require_once __DIR__ . '/includes/db.php';
 require_once __DIR__ . '/includes/sms.php';
+require_once __DIR__ . '/includes/captcha.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header("Location: index.php");
@@ -112,7 +113,11 @@ if (!empty($rawMessage)) {
     }
 }
 
-// 3. Validation: Name and Phone are required
+// 3. Validation: CAPTCHA, Name and Phone are required
+if (!verifyEnquiryCaptcha($_POST['captcha_answer'] ?? '')) {
+    redirectWithParam($redirectUrl, 'error', 'Please solve the security math question correctly.');
+}
+
 if ($senderName === '') {
     redirectWithParam($redirectUrl, 'error', 'Please provide your full name to submit an enquiry.');
 }

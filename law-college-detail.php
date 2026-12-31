@@ -356,6 +356,10 @@ require_once __DIR__ . '/includes/header.php';
                     <textarea name="message" rows="2" placeholder="Fee structure, cutoff marks, hostel facility..." style="width: 100%; padding: 6px 10px; border: 1.5px solid #CBD5E1; border-radius: 6px; font-size: 0.82rem; resize: vertical;"></textarea>
                 </div>
 
+                <div style="margin-bottom: 14px;">
+                    <?php require_once __DIR__ . '/includes/captcha.php'; echo renderEnquiryCaptchaField(); ?>
+                </div>
+
                 <button type="submit" class="btn btn-primary" style="width: 100%; padding: 10px; font-size: 0.9rem; justify-content: center;">
                     Submit Inquiry Free →
                 </button>

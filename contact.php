@@ -2,6 +2,7 @@
 // contact.php — Official Contact & Helpdesk Portal for Online Education (.php only)
 require_once __DIR__ . '/includes/db.php';
 require_once __DIR__ . '/includes/sms.php';
+require_once __DIR__ . '/includes/captcha.php';
 
 $successMsg = '';
 $errorMsg = '';
@@ -23,7 +24,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $city = trim($_POST['city'] ?? '');
     $messageText = trim($_POST['message'] ?? '');
 
-    if (empty($name)) {
+    if (!verifyEnquiryCaptcha($_POST['captcha_answer'] ?? '')) {
+        $errorMsg = 'Please solve the security math question correctly.';
+    } elseif (empty($name)) {
         $errorMsg = 'Please enter your full name.';
     } elseif (empty($email) || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $errorMsg = 'Please enter a valid email address.';
@@ -55,6 +58,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             $referenceId = 'OEDU-' . str_pad((string)$enquiryId, 5, '0', STR_PAD_LEFT);
             $successMsg = "Thank you, {$name}! Your message has been received (Inq no {$enquiryId} / Ref #{$referenceId}). Our team will review your enquiry and respond within 24-48 business hours.";
+            $_POST = [];
         } catch (PDOException $e) {
             $errorMsg = 'We could not submit your message at this time. Please try again or email us directly at contact@oedu.in.';
         }
@@ -214,6 +218,10 @@ require_once __DIR__ . '/includes/header.php';
                     onfocus="this.style.borderColor='var(--orange)'; this.style.background='#FFF';"
                     onblur="this.style.borderColor='var(--border-color)'; this.style.background='#FAFAFA';"
                 ><?= htmlspecialchars($_POST['message'] ?? '') ?></textarea>
+            </div>
+
+            <div style="margin-bottom: 18px;">
+                <?= renderEnquiryCaptchaField() ?>
             </div>
 
             <!-- Submit Button & Trust Notice -->

@@ -122,6 +122,10 @@ require_once __DIR__ . '/includes/header.php';
             <textarea name="message" rows="3" required placeholder="Looking for Class 8 Maths & Hindi tutor on UAE timezone (GMT+4)..." style="width: 100%; padding: 8px 12px; border: 1px solid #CBD5E1; border-radius: 6px; font-family: inherit; font-size: 0.88rem;"></textarea>
         </div>
 
+        <div style="margin-bottom: 16px;">
+            <?php require_once __DIR__ . '/includes/captcha.php'; echo renderEnquiryCaptchaField(); ?>
+        </div>
+
         <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px; font-size: 0.95rem;">
             Submit Global Request →
         </button>
