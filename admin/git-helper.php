@@ -181,7 +181,7 @@ function runGitCommand(string $cmd, ?string $repoDir = null, ?string $token = nu
     $isWindows = (DIRECTORY_SEPARATOR === '\\' || PHP_OS_FAMILY === 'Windows');
     
     // Normalize command with executable, safe.directory, and fileMode configuration
-    $safeCmd = preg_replace('/^git\b/', "{$gitExe} -c safe.directory=* -c core.fileMode=false ", trim($cmd));
+    $safeCmd = preg_replace('/^git\b/', "{$gitExe} -c \"safe.directory=*\" -c core.fileMode=false ", trim($cmd));
     
     // If GitHub token is provided, inject it for authenticated GitHub remote operations
     if (!empty($token) && (str_contains($cmd, 'push') || str_contains($cmd, 'pull') || str_contains($cmd, 'fetch'))) {
