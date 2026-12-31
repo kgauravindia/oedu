@@ -43,8 +43,12 @@ if ($selectedLang !== '' && $selectedLang !== 'all') {
 }
 
 if ($searchKeyword !== '') {
-    $sql .= " AND (b.title LIKE :kw OR b.title_hi LIKE :kw OR b.description LIKE :kw OR b.subject_name LIKE :kw)";
-    $params[':kw'] = '%' . $searchKeyword . '%';
+    $sql .= " AND (b.title LIKE :kw1 OR b.title_hi LIKE :kw2 OR b.description LIKE :kw3 OR b.subject_name LIKE :kw4)";
+    $kwParam = '%' . $searchKeyword . '%';
+    $params[':kw1'] = $kwParam;
+    $params[':kw2'] = $kwParam;
+    $params[':kw3'] = $kwParam;
+    $params[':kw4'] = $kwParam;
 }
 
 // Order by class descending (12 down to 1), then title
@@ -53,6 +57,25 @@ $sql .= " ORDER BY b.class_numeric DESC, b.title ASC";
 $stmt = $pdo->prepare($sql);
 $stmt->execute($params);
 $rawBooks = $stmt->fetchAll();
+
+// Preload relational chapters from `chapters` table
+$chaptersByBook = [];
+try {
+    $chStmt = $pdo->query("
+        SELECT book_id, chapter_number, title, pdf_url, read_online_url 
+        FROM chapters 
+        WHERE is_active = 1 
+        ORDER BY chapter_number ASC
+    ");
+    while ($chRow = $chStmt->fetch()) {
+        $chaptersByBook[(int)$chRow['book_id']][] = [
+            'no' => (int)$chRow['chapter_number'],
+            'title' => $chRow['title'],
+            'pdf' => $chRow['pdf_url'],
+            'read' => $chRow['read_online_url'] ?? ''
+        ];
+    }
+} catch (Throwable $e) {}
 
 // Map attributes for template consistency
 $books = array_map(function($b) {
@@ -82,7 +105,7 @@ $classesList = [
 // Page SEO Settings
 $pageTitle = 'NCERT Books PDF Download (Class 1 to 12) — Latest 2024-2026 NEP Edition | Online Education';
 $pageDescription = 'Download free NCERT textbooks PDF and read online chapter-wise for Classes 1 to 12 (Maths, Science, Physics, Chemistry, Biology, Social Science, Hindi, English). Updated 2024-2026 rationalized NEP syllabus.';
-$canonicalUrl = 'https://oedu.in/ncert.php';
+$canonicalUrl = 'https://oedu.in/ncert';
 
 // FAQ Structured Data Schema
 $faqSchema = [
@@ -409,11 +432,11 @@ require_once __DIR__ . '/includes/header.php';
 
                         <!-- Chapter-Wise Quick Drawer -->
                         <?php
-                        $cardChapters = [];
-                        if (!empty($b['chapters_json'])) {
+                        $bId = (int)($b['id'] ?? rand(100, 99999));
+                        $cardChapters = $chaptersByBook[$bId] ?? [];
+                        if (empty($cardChapters) && !empty($b['chapters_json'])) {
                             $cardChapters = json_decode($b['chapters_json'], true) ?: [];
                         }
-                        $bId = (int)($b['id'] ?? rand(100, 99999));
                         ?>
                         <div style="margin-bottom: 16px;">
                             <button type="button" onclick="toggleCardChapters('ch-card-<?= $bId ?>', this)" style="width: 100%; background: #F8FAFC; border: 1px dashed #CBD5E1; padding: 8px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; color: #475569; cursor: pointer; display: flex; align-items: center; justify-content: space-between; transition: all 0.2s ease;">
