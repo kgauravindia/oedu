@@ -44,7 +44,27 @@ $isSearchApplied = ($query !== '' || $state !== '' || $district !== '' || $type 
 
 if ($isSearchApplied) {
     $searchWildcard = "%{$query}%";
+    $searchPrefix = "{$query}%";
     $limit = ($type === 'all') ? 16 : 40;
+
+    /**
+     * Sort prefix matches ahead of substring matches in PHP (avoids MySQL filesort on 100K+ rows).
+     */
+    $sortPrefixFirst = static function (array $rows, string $q): array {
+        if ($q === '' || count($rows) <= 1) {
+            return $rows;
+        }
+        $qLower = mb_strtolower($q);
+        usort($rows, static function ($a, $b) use ($qLower) {
+            $aStarts = str_starts_with(mb_strtolower((string)($a['name'] ?? '')), $qLower) ? 0 : 1;
+            $bStarts = str_starts_with(mb_strtolower((string)($b['name'] ?? '')), $qLower) ? 0 : 1;
+            if ($aStarts !== $bStarts) {
+                return $aStarts <=> $bStarts;
+            }
+            return strcasecmp((string)($a['name'] ?? ''), (string)($b['name'] ?? ''));
+        });
+        return $rows;
+    };
 
     // 1. Universities (AISHE Directory)
     if (in_array($type, ['all', 'universities', 'institutions'])) {
@@ -62,69 +82,94 @@ if ($isSearchApplied) {
             $sql .= " AND district LIKE ?";
             $params[] = "%{$district}%";
         }
-        if ($query !== '') {
-            $sql .= " ORDER BY (CASE WHEN name LIKE ? THEN 1 ELSE 2 END), name ASC LIMIT {$limit}";
-            $params[] = "{$query}%";
-        } else {
-            $sql .= " ORDER BY name ASC LIMIT {$limit}";
-        }
+        $sql .= " ORDER BY name ASC LIMIT {$limit}";
         $stmt = $pdo->prepare($sql);
         $stmt->execute($params);
-        $universitiesList = $stmt->fetchAll();
+        $universitiesList = $sortPrefixFirst($stmt->fetchAll(), $query);
     }
 
     // 2. CBSE Schools (Official CBSE Directory - 33,180+ Schools)
     if (in_array($type, ['all', 'schools', 'institutions'])) {
-        $sql = "SELECT * FROM `school` WHERE 1=1";
-        $params = [];
+        $schoolsList = [];
         if ($query !== '') {
-            $sql .= " AND (name LIKE ? OR affiliation_no LIKE ? OR school_code LIKE ? OR udise_code LIKE ? OR district LIKE ? OR state LIKE ? OR head_name LIKE ?)";
-            $params = array_merge($params, [$searchWildcard, $searchWildcard, $searchWildcard, $searchWildcard, $searchWildcard, $searchWildcard, $searchWildcard]);
+            // Fast index-backed prefix pass first
+            $pSql = "SELECT * FROM `school` WHERE name LIKE ?";
+            $pParams = [$searchPrefix];
+            if ($state !== '') {
+                $pSql .= " AND state = ?";
+                $pParams[] = $state;
+            }
+            if ($district !== '') {
+                $pSql .= " AND district LIKE ?";
+                $pParams[] = "{$district}%";
+            }
+            $pSql .= " LIMIT {$limit}";
+            $pStmt = $pdo->prepare($pSql);
+            $pStmt->execute($pParams);
+            $schoolsList = $pStmt->fetchAll();
         }
-        if ($state !== '') {
-            $sql .= " AND state = ?";
-            $params[] = $state;
+        if (count($schoolsList) < $limit) {
+            $sql = "SELECT * FROM `school` WHERE 1=1";
+            $params = [];
+            if ($query !== '') {
+                $sql .= " AND (name LIKE ? OR affiliation_no LIKE ? OR school_code LIKE ? OR udise_code LIKE ? OR district LIKE ? OR state LIKE ? OR head_name LIKE ?)";
+                $params = array_merge($params, [$searchWildcard, $searchWildcard, $searchWildcard, $searchWildcard, $searchWildcard, $searchWildcard, $searchWildcard]);
+            }
+            if ($state !== '') {
+                $sql .= " AND state = ?";
+                $params[] = $state;
+            }
+            if ($district !== '') {
+                $sql .= " AND district LIKE ?";
+                $params[] = "%{$district}%";
+            }
+            $sql .= " LIMIT {$limit}";
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute($params);
+            $schoolsList = $sortPrefixFirst($stmt->fetchAll(), $query);
         }
-        if ($district !== '') {
-            $sql .= " AND district LIKE ?";
-            $params[] = "%{$district}%";
-        }
-        if ($query !== '') {
-            $sql .= " ORDER BY (CASE WHEN name LIKE ? THEN 1 ELSE 2 END), name ASC LIMIT {$limit}";
-            $params[] = "{$query}%";
-        } else {
-            $sql .= " ORDER BY name ASC LIMIT {$limit}";
-        }
-        $stmt = $pdo->prepare($sql);
-        $stmt->execute($params);
-        $schoolsList = $stmt->fetchAll();
     }
 
     // 3. Affiliated Colleges (AISHE Directory - 54,000+ Colleges)
     if (in_array($type, ['all', 'colleges', 'institutions'])) {
-        $sql = "SELECT * FROM college WHERE 1=1";
-        $params = [];
+        $collegesList = [];
         if ($query !== '') {
-            $sql .= " AND (name LIKE ? OR aishe_code LIKE ? OR university_name LIKE ? OR district LIKE ? OR state LIKE ?)";
-            $params = array_merge($params, [$searchWildcard, $searchWildcard, $searchWildcard, $searchWildcard, $searchWildcard]);
+            // Fast index-backed prefix pass first
+            $pSql = "SELECT * FROM college WHERE name LIKE ?";
+            $pParams = [$searchPrefix];
+            if ($state !== '') {
+                $pSql .= " AND state = ?";
+                $pParams[] = $state;
+            }
+            if ($district !== '') {
+                $pSql .= " AND district LIKE ?";
+                $pParams[] = "{$district}%";
+            }
+            $pSql .= " LIMIT {$limit}";
+            $pStmt = $pdo->prepare($pSql);
+            $pStmt->execute($pParams);
+            $collegesList = $pStmt->fetchAll();
         }
-        if ($state !== '') {
-            $sql .= " AND state = ?";
-            $params[] = $state;
+        if (count($collegesList) < $limit) {
+            $sql = "SELECT * FROM college WHERE 1=1";
+            $params = [];
+            if ($query !== '') {
+                $sql .= " AND (name LIKE ? OR aishe_code LIKE ? OR university_name LIKE ? OR district LIKE ? OR state LIKE ?)";
+                $params = array_merge($params, [$searchWildcard, $searchWildcard, $searchWildcard, $searchWildcard, $searchWildcard]);
+            }
+            if ($state !== '') {
+                $sql .= " AND state = ?";
+                $params[] = $state;
+            }
+            if ($district !== '') {
+                $sql .= " AND district LIKE ?";
+                $params[] = "%{$district}%";
+            }
+            $sql .= " LIMIT {$limit}";
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute($params);
+            $collegesList = $sortPrefixFirst($stmt->fetchAll(), $query);
         }
-        if ($district !== '') {
-            $sql .= " AND district LIKE ?";
-            $params[] = "%{$district}%";
-        }
-        if ($query !== '') {
-            $sql .= " ORDER BY (CASE WHEN name LIKE ? THEN 1 ELSE 2 END), name ASC LIMIT {$limit}";
-            $params[] = "{$query}%";
-        } else {
-            $sql .= " ORDER BY name ASC LIMIT {$limit}";
-        }
-        $stmt = $pdo->prepare($sql);
-        $stmt->execute($params);
-        $collegesList = $stmt->fetchAll();
     }
 
     // 3b. BCI Approved Law Colleges
@@ -150,16 +195,10 @@ if ($isSearchApplied) {
                 $sql .= " AND state = ?";
                 $params[] = $state;
             }
-            $sql .= " GROUP BY slug, name, state, affiliating_university";
-            if ($query !== '') {
-                $sql .= " ORDER BY (CASE WHEN name LIKE ? THEN 1 ELSE 2 END), name ASC LIMIT {$limit}";
-                $params[] = "{$query}%";
-            } else {
-                $sql .= " ORDER BY name ASC LIMIT {$limit}";
-            }
+            $sql .= " GROUP BY slug, name, state, affiliating_university ORDER BY name ASC LIMIT {$limit}";
             $stmt = $pdo->prepare($sql);
             $stmt->execute($params);
-            $lawCollegesList = $stmt->fetchAll();
+            $lawCollegesList = $sortPrefixFirst($stmt->fetchAll(), $query);
         } catch (Throwable $e) {
             $lawCollegesList = [];
         }
@@ -167,29 +206,43 @@ if ($isSearchApplied) {
 
     // 4. Standalone Institutes (AISHE Directory - 17,000+ Institutes)
     if (in_array($type, ['all', 'institutes', 'institutions'])) {
-        $sql = "SELECT * FROM institute WHERE 1=1";
-        $params = [];
+        $institutesList = [];
         if ($query !== '') {
-            $sql .= " AND (name LIKE ? OR aishe_code LIKE ? OR institute_type LIKE ? OR district LIKE ? OR state LIKE ?)";
-            $params = array_merge($params, [$searchWildcard, $searchWildcard, $searchWildcard, $searchWildcard, $searchWildcard]);
+            $pSql = "SELECT * FROM institute WHERE name LIKE ?";
+            $pParams = [$searchPrefix];
+            if ($state !== '') {
+                $pSql .= " AND state = ?";
+                $pParams[] = $state;
+            }
+            if ($district !== '') {
+                $pSql .= " AND district LIKE ?";
+                $pParams[] = "{$district}%";
+            }
+            $pSql .= " LIMIT {$limit}";
+            $pStmt = $pdo->prepare($pSql);
+            $pStmt->execute($pParams);
+            $institutesList = $pStmt->fetchAll();
         }
-        if ($state !== '') {
-            $sql .= " AND state = ?";
-            $params[] = $state;
+        if (count($institutesList) < $limit) {
+            $sql = "SELECT * FROM institute WHERE 1=1";
+            $params = [];
+            if ($query !== '') {
+                $sql .= " AND (name LIKE ? OR aishe_code LIKE ? OR institute_type LIKE ? OR district LIKE ? OR state LIKE ?)";
+                $params = array_merge($params, [$searchWildcard, $searchWildcard, $searchWildcard, $searchWildcard, $searchWildcard]);
+            }
+            if ($state !== '') {
+                $sql .= " AND state = ?";
+                $params[] = $state;
+            }
+            if ($district !== '') {
+                $sql .= " AND district LIKE ?";
+                $params[] = "%{$district}%";
+            }
+            $sql .= " LIMIT {$limit}";
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute($params);
+            $institutesList = $sortPrefixFirst($stmt->fetchAll(), $query);
         }
-        if ($district !== '') {
-            $sql .= " AND district LIKE ?";
-            $params[] = "%{$district}%";
-        }
-        if ($query !== '') {
-            $sql .= " ORDER BY (CASE WHEN name LIKE ? THEN 1 ELSE 2 END), name ASC LIMIT {$limit}";
-            $params[] = "{$query}%";
-        } else {
-            $sql .= " ORDER BY name ASC LIMIT {$limit}";
-        }
-        $stmt = $pdo->prepare($sql);
-        $stmt->execute($params);
-        $institutesList = $stmt->fetchAll();
     }
 
     // 5. Entrance Examinations
