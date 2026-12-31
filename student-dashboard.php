@@ -471,7 +471,9 @@ require_once __DIR__ . '/includes/header.php';
             <div>
                 <h1><?= htmlspecialchars($student['name']) ?></h1>
                 <div style="font-size: 0.88rem; color: #CBD5E1;">
-                    <span>📧 <?= htmlspecialchars($student['email']) ?></span>
+                    <?php if (!empty($student['email'])): ?>
+                        <span>📧 <?= htmlspecialchars($student['email']) ?></span>
+                    <?php endif; ?>
                     <?php if (!empty($student['phone'])): ?>
                         <span style="margin-left: 12px;">📱 +91 <?= htmlspecialchars($student['phone']) ?></span>
                     <?php endif; ?>

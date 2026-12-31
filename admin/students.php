@@ -2,6 +2,7 @@
 // admin/students.php — Admin Panel Registered Students Management
 require_once __DIR__ . '/auth_check.php';
 requireAdmin();
+require_once dirname(__DIR__) . '/includes/sms.php';
 
 $pageTitle = 'Registered Students — Online Education Admin';
 $msg = '';
@@ -19,6 +20,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif ($action === 'toggle_verify' && $id > 0) {
         $stmt = $pdo->prepare("UPDATE `user` SET is_verified = IF(is_verified=1, 0, 1), updated_at = NOW() WHERE id = :id");
         $stmt->execute([':id' => $id]);
+
+        $stFetch = $pdo->prepare("SELECT name, phone, is_verified FROM `user` WHERE id = :id LIMIT 1");
+        $stFetch->execute([':id' => $id]);
+        $stRow = $stFetch->fetch(PDO::FETCH_ASSOC);
+        if ($stRow && (int)$stRow['is_verified'] === 1 && !empty($stRow['phone']) && function_exists('sendOeduProfileSms')) {
+            try {
+                sendOeduProfileSms($stRow['phone'], $stRow['name'], 'Verified');
+            } catch (Throwable $e) {}
+        }
+
         $msg = "Verification status updated for Student #{$id}.";
     }
 }
@@ -34,8 +45,12 @@ $where = ["role = 'student'"];
 $params = [];
 
 if ($search !== '') {
-    $where[] = "(name LIKE :q OR email LIKE :q OR phone LIKE :q OR district LIKE :q OR target_course LIKE :q)";
-    $params[':q'] = "%{$search}%";
+    $where[] = "(name LIKE :q1 OR email LIKE :q2 OR phone LIKE :q3 OR district LIKE :q4 OR target_course LIKE :q5)";
+    $params[':q1'] = "%{$search}%";
+    $params[':q2'] = "%{$search}%";
+    $params[':q3'] = "%{$search}%";
+    $params[':q4'] = "%{$search}%";
+    $params[':q5'] = "%{$search}%";
 }
 if ($stateFilter !== '' && $stateFilter !== 'all') {
     $where[] = "state = :state";
@@ -221,7 +236,7 @@ $states = $pdo->query("SELECT DISTINCT state FROM `user` WHERE role = 'student' 
                                                 <?php endif; ?>
                                             </td>
                                             <td>
-                                                <div style="font-size: 0.85rem;"><i class="fas fa-envelope text-muted me-1"></i> <?= htmlspecialchars($stu['email']) ?></div>
+                                                <div style="font-size: 0.85rem;"><i class="fas fa-envelope text-muted me-1"></i> <?= htmlspecialchars($stu['email'] ?: 'Not provided') ?></div>
                                                 <?php if (!empty($stu['phone'])): ?>
                                                     <div style="font-size: 0.85rem;"><i class="fas fa-phone text-muted me-1"></i> +91 <?= htmlspecialchars($stu['phone']) ?></div>
                                                 <?php endif; ?>

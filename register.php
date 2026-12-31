@@ -160,9 +160,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['student_phone'] = $phoneClean;
             $_SESSION['student_role'] = 'student';
 
-            // Send welcome OTP/SMS notification via DLT OfferPlant gateway
+            // Send profile creation SMS notification via DLT OfferPlant gateway
             try {
-                sendOeduOtp($phoneClean, $name, 'WELCOME');
+                sendOeduProfileSms($phoneClean, $name, 'Created');
             } catch (Exception $e) {
                 // Non-critical fallback
             }

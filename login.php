@@ -94,49 +94,71 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $error = 'Invalid OTP. Please check the 6-digit code received on your phone and try again.';
         } else {
             // OTP is Valid!
+            $isFirstLogin = false;
             if ($sessionUserId > 0) {
                 // Existing user
                 $stmt = $pdo->prepare("SELECT * FROM `user` WHERE id = :id LIMIT 1");
                 $stmt->execute([':id' => $sessionUserId]);
                 $user = $stmt->fetch(PDO::FETCH_ASSOC);
+                $isFirstLogin = ($user && empty($user['last_login']));
             } else {
-                // New user registering via OTP login!
-                $defaultEmail = 'student_' . $sessionPhone . '@oedu.in';
-                // Check if dummy email exists
-                $chk = $pdo->prepare("SELECT * FROM `user` WHERE email = :e LIMIT 1");
-                $chk->execute([':e' => $defaultEmail]);
+                // New user registering via OTP login (or existing phone without sessionUserId)
+                $chk = $pdo->prepare("SELECT * FROM `user` WHERE phone = :p LIMIT 1");
+                $chk->execute([':p' => $sessionPhone]);
                 $existing = $chk->fetch(PDO::FETCH_ASSOC);
 
                 if ($existing) {
                     $user = $existing;
+                    $isFirstLogin = empty($user['last_login']);
                 } else {
                     $dummyPass = password_hash(bin2hex(random_bytes(8)), PASSWORD_BCRYPT);
-                    $ins = $pdo->prepare("
-                        INSERT INTO `user` (name, email, role, phone, is_verified, password, created_at, updated_at, last_login)
-                        VALUES (:name, :email, 'student', :phone, 1, :pass, NOW(), NOW(), NOW())
-                    ");
-                    $ins->execute([
-                        ':name' => 'Student ' . substr($sessionPhone, -4),
-                        ':email' => $defaultEmail,
-                        ':phone' => $sessionPhone,
-                        ':pass' => $dummyPass
-                    ]);
+                    try {
+                        $ins = $pdo->prepare("
+                            INSERT INTO `user` (name, email, role, phone, is_verified, password, created_at, updated_at, last_login)
+                            VALUES (:name, NULL, 'student', :phone, 1, :pass, NOW(), NOW(), NOW())
+                        ");
+                        $ins->execute([
+                            ':name' => 'Student ' . substr($sessionPhone, -4),
+                            ':phone' => $sessionPhone,
+                            ':pass' => $dummyPass
+                        ]);
+                    } catch (PDOException $e) {
+                        // Ensure `email` column is nullable on live deployments
+                        $pdo->exec("ALTER TABLE `user` MODIFY `email` VARCHAR(255) NULL DEFAULT NULL");
+                        $ins = $pdo->prepare("
+                            INSERT INTO `user` (name, email, role, phone, is_verified, password, created_at, updated_at, last_login)
+                            VALUES (:name, NULL, 'student', :phone, 1, :pass, NOW(), NOW(), NOW())
+                        ");
+                        $ins->execute([
+                            ':name' => 'Student ' . substr($sessionPhone, -4),
+                            ':phone' => $sessionPhone,
+                            ':pass' => $dummyPass
+                        ]);
+                    }
                     $newId = (int)$pdo->lastInsertId();
                     $stmt = $pdo->prepare("SELECT * FROM `user` WHERE id = :id LIMIT 1");
                     $stmt->execute([':id' => $newId]);
                     $user = $stmt->fetch(PDO::FETCH_ASSOC);
+                    $isFirstLogin = true;
                 }
             }
 
             // Set student session
             $_SESSION['student_user_id'] = (int)$user['id'];
             $_SESSION['student_name'] = $user['name'];
-            $_SESSION['student_email'] = $user['email'];
+            $_SESSION['student_email'] = $user['email'] ?? '';
             $_SESSION['student_phone'] = $user['phone'];
             $_SESSION['student_role'] = $user['role'];
 
             // Clear OTP session keys
             unset($_SESSION['otp_code'], $_SESSION['otp_phone'], $_SESSION['otp_user_id'], $_SESSION['otp_time']);
+
+            // Send first-time login profile SMS (Template: 1277179424892647135)
+            if ($isFirstLogin && !empty($user['phone']) && function_exists('sendOeduProfileSms')) {
+                try {
+                    sendOeduProfileSms($user['phone'], $user['name'], 'Active');
+                } catch (Throwable $e) {}
+            }
 
             // Update last_login
             try {
@@ -167,11 +189,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
             if ($user && password_verify($password, $user['password'])) {
+                $isFirstLogin = empty($user['last_login']);
+
                 $_SESSION['student_user_id'] = (int)$user['id'];
                 $_SESSION['student_name'] = $user['name'];
                 $_SESSION['student_email'] = $user['email'];
                 $_SESSION['student_phone'] = $user['phone'];
                 $_SESSION['student_role'] = $user['role'];
+
+                // Send first-time login profile SMS (Template: 1277179424892647135)
+                if ($isFirstLogin && !empty($user['phone']) && function_exists('sendOeduProfileSms')) {
+                    try {
+                        sendOeduProfileSms($user['phone'], $user['name'], 'Active');
+                    } catch (Throwable $e) {}
+                }
 
                 try {
                     $pdo->prepare("UPDATE `user` SET last_login = NOW() WHERE id = :id")->execute([':id' => $user['id']]);

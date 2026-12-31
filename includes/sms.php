@@ -11,9 +11,12 @@ if (!defined('SMS_SENDER_ID')) {
 if (!defined('SMS_OTP_TEMPLATE_ID')) {
     define('SMS_OTP_TEMPLATE_ID', '1277179178303893981');
 }
+if (!defined('SMS_PROFILE_TEMPLATE_ID')) {
+    define('SMS_PROFILE_TEMPLATE_ID', '1277179424892647135');
+}
 
 /**
- * Format DLT approved OTP message for OEDUIN
+ * Format DLT approved OTP message for OEDUIN (Template: 1277179178303893981)
  */
 function formatOeduOtpMessage(string $recipientName, string $otp): string {
     $cleanName = preg_replace('/[^a-zA-Z0-9 ]/', '', $recipientName) ?: 'Student';
@@ -21,15 +24,22 @@ function formatOeduOtpMessage(string $recipientName, string $otp): string {
 }
 
 /**
- * Dispatch SMS via morg.in / OfferPlant Gateway
+ * Format DLT approved Profile Status message for OEDUIN (Template: 1277179424892647135)
  */
-function sendOeduOtp(string $phone, string $recipientName, string $otp): array {
+function formatOeduProfileMessage(string $recipientName, string $status): string {
+    $cleanName = preg_replace('/[^a-zA-Z0-9 ]/', '', $recipientName) ?: 'Student';
+    $cleanStatus = preg_replace('/[^a-zA-Z0-9 ]/', '', $status) ?: 'Created';
+    return "Dear {$cleanName},\nYour profile is {$cleanStatus} \nVisit https://oedu.in\n\nRegards\nOEDUIN\nOfferPlant";
+}
+
+/**
+ * Dispatch a formatted DLT SMS via morg.in / OfferPlant Gateway.
+ */
+function dispatchOeduSms(string $phone, string $message, string $logLabel, array $extra = []): array {
     $cleanPhone = preg_replace('/[^0-9]/', '', $phone);
     if (strlen($cleanPhone) === 12 && substr($cleanPhone, 0, 2) === '91') {
         $cleanPhone = substr($cleanPhone, 2);
     }
-
-    $message = formatOeduOtpMessage($recipientName, $otp);
 
     $payload = [
         'smsContent'     => $message,
@@ -41,7 +51,7 @@ function sendOeduOtp(string $phone, string $recipientName, string $otp): array {
         'smsContentType' => 'english'
     ];
 
-    $logEntry = "[" . date('Y-m-d H:i:s') . "] Attempt to {$cleanPhone} (OTP: {$otp}):\n" . $message . "\n";
+    $logEntry = "[" . date('Y-m-d H:i:s') . "] Attempt to {$cleanPhone} ({$logLabel}):\n" . $message . "\n";
 
     $curl = curl_init();
     curl_setopt_array($curl, [
@@ -62,24 +72,31 @@ function sendOeduOtp(string $phone, string $recipientName, string $otp): array {
     $err = curl_error($curl);
     curl_close($curl);
 
-    $result = [];
     if ($err) {
-        $result = [
-            'status' => 'error',
-            'msg'    => $err,
-            'otp'    => $otp
-        ];
+        $result = array_merge(['status' => 'error', 'msg' => $err], $extra);
         $logEntry .= "Gateway Error: {$err}\n---\n";
     } else {
-        $result = [
-            'status'   => 'success',
-            'response' => $response,
-            'otp'      => $otp
-        ];
+        $result = array_merge(['status' => 'success', 'response' => $response], $extra);
         $logEntry .= "Gateway Response: {$response}\n---\n";
     }
 
     @file_put_contents(__DIR__ . '/../sms_log.txt', $logEntry, FILE_APPEND);
 
     return $result;
+}
+
+/**
+ * Dispatch OTP SMS via morg.in / OfferPlant Gateway (Template: 1277179178303893981)
+ */
+function sendOeduOtp(string $phone, string $recipientName, string $otp): array {
+    $message = formatOeduOtpMessage($recipientName, $otp);
+    return dispatchOeduSms($phone, $message, "OTP: {$otp}", ['otp' => $otp]);
+}
+
+/**
+ * Dispatch Profile Status SMS via morg.in / OfferPlant Gateway (Template: 1277179424892647135)
+ */
+function sendOeduProfileSms(string $phone, string $recipientName, string $status = 'Created'): array {
+    $message = formatOeduProfileMessage($recipientName, $status);
+    return dispatchOeduSms($phone, $message, "Profile: {$status}", ['profile_status' => $status]);
 }
