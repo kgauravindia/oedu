@@ -127,7 +127,7 @@ require_once __DIR__ . '/includes/header.php';
             If you are a Vice-Chancellor, Registrar, Principal, or authorized representative of an institution and notice an outdated phone number, incorrect fee, or obsolete course list, we provide immediate review and correction.
         </p>
         <p style="font-size: 0.85rem; color: var(--slate-muted); line-height: 1.6;">
-            Send your correction notice to <a href="mailto:contact@oedu.in" style="color: var(--orange); font-weight: 700;">contact@oedu.in</a> with your official institutional email and AISHE or Affiliation proof.
+            Send your correction notice to <a href="mailto:oedu.india@gmail.com" style="color: var(--orange); font-weight: 700;">oedu.india@gmail.com</a> with your official institutional email and AISHE or Affiliation proof.
         </p>
     </div>
 </div>
@@ -139,7 +139,7 @@ require_once __DIR__ . '/includes/header.php';
             Grievance Redressal &amp; Accuracy Inquiries
         </h3>
         <p style="font-size: 0.9rem; color: var(--slate-muted); margin: 0; max-width: 680px; line-height: 1.6;">
-            For statutory concerns, copyright notices, or data inaccuracies, our editorial verification desk is reachable at <strong style="color: var(--charcoal);">contact@oedu.in</strong>. Requests are typically acknowledged within 24 to 48 business hours.
+            For statutory concerns, copyright notices, or data inaccuracies, our editorial verification desk is reachable at <strong style="color: var(--charcoal);">oedu.india@gmail.com</strong>. Requests are typically acknowledged within 24 to 48 business hours.
         </p>
     </div>
     <a href="contact.php" class="btn btn-primary" style="padding: 11px 24px; white-space: nowrap;">

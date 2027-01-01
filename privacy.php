@@ -238,7 +238,7 @@ require_once __DIR__ . '/includes/header.php';
                 <strong>Grievance Redressal &amp; Data Protection Officer</strong><br>
                 OfferPlant Technologies Private Limited<br>
                 Online Education Initiative (<a href="https://oedu.in" style="color: var(--charcoal); font-weight: 700;">oedu.in</a>)<br>
-                Official Email: <a href="mailto:contact@oedu.in" style="color: var(--orange); font-weight: 700;">contact@oedu.in</a><br>
+                Official Email: <a href="mailto:oedu.india@gmail.com" style="color: var(--orange); font-weight: 700;">oedu.india@gmail.com</a><br>
                 Response Time: Within 24 to 72 business hours
             </div>
         </section>

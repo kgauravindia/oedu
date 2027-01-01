@@ -127,7 +127,7 @@ require_once __DIR__ . '/includes/header.php';
                 All SMS verification alerts and OTPs are dispatched under our registered TRAI DLT header <strong style="color: var(--charcoal);">OEDUIN</strong> in accordance with the Telecom Commercial Communications Customer Preference Regulations (TCCCPR). We do not send promotional broadcast messages without explicit opt-in.
             </p>
             <p>
-                You retain the right to withdraw your enquiry at any time by contacting our data protection desk at <a href="mailto:contact@oedu.in" style="color: var(--orange); font-weight: 700;">contact@oedu.in</a>.
+                You retain the right to withdraw your enquiry at any time by contacting our data protection desk at <a href="mailto:oedu.india@gmail.com" style="color: var(--orange); font-weight: 700;">oedu.india@gmail.com</a>.
             </p>
         </section>
 
@@ -209,7 +209,7 @@ require_once __DIR__ . '/includes/header.php';
             <div style="background: #F8FAFC; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 18px 22px; font-size: 0.88rem; line-height: 1.6;">
                 <strong>Legal &amp; Compliance Officer</strong><br>
                 Online Education — An Initiative by OfferPlant Technologies Pvt. Ltd.<br>
-                Email: <a href="mailto:contact@oedu.in" style="color: var(--orange); font-weight: 700;">contact@oedu.in</a><br>
+                Email: <a href="mailto:oedu.india@gmail.com" style="color: var(--orange); font-weight: 700;">oedu.india@gmail.com</a><br>
                 Official Website: <a href="https://oedu.in" style="color: var(--charcoal); font-weight: 700;">https://oedu.in</a>
             </div>
         </section>

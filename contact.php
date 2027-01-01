@@ -60,7 +60,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $successMsg = "Thank you, {$name}! Your message has been received (Inq no {$enquiryId} / Ref #{$referenceId}). Our team will review your enquiry and respond within 24-48 business hours.";
             $_POST = [];
         } catch (PDOException $e) {
-            $errorMsg = 'We could not submit your message at this time. Please try again or email us directly at contact@oedu.in.';
+            $errorMsg = 'We could not submit your message at this time. Please try again or email us directly at oedu.india@gmail.com.';
         }
     }
 }
@@ -82,8 +82,8 @@ require_once __DIR__ . '/includes/header.php';
         Have a question about a university, college, school listing, or need admission guidance? Want to update your institution's profile or report a discrepancy? We are here to help students, parents, educators, and institutions nationwide.
     </p>
     <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-        <a href="mailto:contact@oedu.in" class="btn btn-primary" style="padding: 10px 22px;">
-            ✉️ Email Support: contact@oedu.in
+        <a href="mailto:oedu.india@gmail.com" class="btn btn-primary" style="padding: 10px 22px;">
+            ✉️ Email Support: oedu.india@gmail.com
         </a>
     </div>
 </div>
@@ -257,8 +257,8 @@ require_once __DIR__ . '/includes/header.php';
                         <div style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; color: var(--slate-muted); letter-spacing: 0.5px;">
                             Editorial &amp; Verification Desk
                         </div>
-                        <a href="mailto:contact@oedu.in" style="font-size: 0.95rem; font-weight: 700; color: var(--charcoal); text-decoration: none;">
-                            contact@oedu.in
+                        <a href="mailto:oedu.india@gmail.com" style="font-size: 0.95rem; font-weight: 700; color: var(--charcoal); text-decoration: none;">
+                            oedu.india@gmail.com
                         </a>
                         <div style="font-size: 0.76rem; color: var(--slate-muted); margin-top: 2px;">
                             For general queries, data additions &amp; corrections
@@ -336,7 +336,7 @@ require_once __DIR__ . '/includes/header.php';
             <div style="font-size: 0.82rem; color: #9A3412; line-height: 1.5; margin-bottom: 14px;">
                 Please select <strong>"Institution Profile Update"</strong> in the enquiry category or email us from your official institutional domain (e.g. <code>info@yourcollege.ac.in</code>) with your <strong>AISHE Code</strong> or <strong>CBSE Affiliation Number</strong>.
             </div>
-            <a href="mailto:contact@oedu.in?subject=Institutional%20Profile%20Verification%20Request" class="btn btn-outline" style="border-color: var(--orange-dark); color: var(--orange-dark); font-size: 0.82rem; padding: 6px 14px; background: #FFF;">
+            <a href="mailto:oedu.india@gmail.com?subject=Institutional%20Profile%20Verification%20Request" class="btn btn-outline" style="border-color: var(--orange-dark); color: var(--orange-dark); font-size: 0.82rem; padding: 6px 14px; background: #FFF;">
                 Institutional Desk Email →
             </a>
         </div>
@@ -375,7 +375,7 @@ require_once __DIR__ . '/includes/header.php';
                 ❓ How can our college or school update its contact details?
             </h4>
             <p style="font-size: 0.85rem; color: var(--slate-body); line-height: 1.5;">
-                Send an email from your official institutional domain (e.g. @univ.ac.in or @school.edu.in) to <a href="mailto:contact@oedu.in" style="color: var(--orange); font-weight: 700;">contact@oedu.in</a> quoting your AISHE or CBSE affiliation number. Profile corrections are verified and processed free of charge.
+                Send an email from your official institutional domain (e.g. @univ.ac.in or @school.edu.in) to <a href="mailto:oedu.india@gmail.com" style="color: var(--orange); font-weight: 700;">oedu.india@gmail.com</a> quoting your AISHE or CBSE affiliation number. Profile corrections are verified and processed free of charge.
             </p>
         </div>
 
